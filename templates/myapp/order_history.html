@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+{% load static %}
+{% load tz %}
+
+{% block title %}Order History - EcoTech{% endblock %}
+
+{% block content %}
+<div class="container my-5 pt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Page Header with Continue Shopping Button -->
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div class="text-start">
+                    <h1 class="h2 fw-bold text-eco-dark mb-2">Order History</h1>
+                    <p class="text-muted">Your sustainable purchases with Eco-Tech</p>
+                    <div class="wishlist-header-decoration">
+                        <div class="leaf-decoration">
+                            <i class="bi bi-leaf"></i>
+                            <i class="bi bi-leaf"></i>
+                            <i class="bi bi-leaf"></i>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="{% url 'product_list' %}" class="btn btn-eco-outline">
+                        <i class="bi bi-arrow-left me-2"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Cancellation Success Message -->
+            {% if request.GET.cancelled %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i>
+                <strong>Payment cancelled successfully!</strong> The order has been marked as cancelled in your history.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+            
+            {% if orders %}
+            <!-- Orders Accordion -->
+            <div class="accordion eco-accordion" id="ordersAccordion">
+                {% for order in orders %}
+                <!-- REMOVED the filter: Show ALL orders including cancelled ones -->
+                <div class="accordion-item mb-4 eco-accordion-item">
+
+                    <!-- Order Header -->
+                    <h2 class="accordion-header" id="heading{{ order.id }}">
+                        <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                                type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapse{{ order.id }}"
+                                aria-expanded="{{ forloop.first|yesno:'true,false' }}"
+                                aria-controls="collapse{{ order.id }}">
+                            <div class="d-flex justify-content-between w-100 me-3">
+                                <div>
+                                    <span class="fw-semibold">Order #{{ order.order_number }}</span>
+                                    <span class="badge
+                                        {% if order.status == 'paid' %}bg-success
+                                        {% elif order.status == 'shipped' %}bg-info
+                                        {% elif order.status == 'delivered' %}bg-primary
+                                        {% elif order.status == 'cancelled' %}bg-danger
+                                        {% elif order.status == 'failed' %}bg-secondary
+                                        {% else %}bg-warning{% endif %} ms-2">
+                                        {{ order.get_status_display }}
+                                    </span>
+                                    {% if order.status == 'cancelled' %}
+                                    <small class="text-muted ms-2"><i class="bi bi-info-circle"></i> Payment cancelled</small>
+                                    {% endif %}
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-eco-primary fw-bold">₹{{ order.total_amount }}</div>
+                                    <small class="text-muted">{{ order.created_at_ist|date:"M d, Y" }}</small>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+
+                    <!-- Order Body -->
+                    <div id="collapse{{ order.id }}"
+                         class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+                         aria-labelledby="heading{{ order.id }}"
+                         data-bs-parent="#ordersAccordion">
+
+                        <div class="accordion-body">
+                            <div class="row">
+
+                                <!-- Items -->
+                                <div class="col-md-8">
+                                    <h6 class="fw-semibold mb-3 text-eco-dark">Items</h6>
+                                    {% for item in order.items.all %}
+                                    <div class="d-flex mb-3 pb-3 border-bottom eco-order-item">
+                                        <div class="flex-shrink-0">
+                                            {% with item.product.images.all|first as image %}
+                                                {% if image %}
+                                                <img src="{{ image.image.url }}" alt="{{ item.product.name }}"
+                                                     class="img-fluid rounded eco-product-img">
+                                                {% else %}
+                                                <div class="bg-light rounded d-flex align-items-center justify-content-center eco-product-placeholder">
+                                                    <i class="bi bi-image text-muted"></i>
+                                                </div>
+                                                {% endif %}
+                                            {% endwith %}
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <h6 class="fw-semibold text-eco-dark">{{ item.product.name }}</h6>
+                                            <p class="mb-1 text-muted small">Quantity: {{ item.quantity }}</p>
+                                            <p class="mb-0 fw-semibold text-eco-primary">₹{{ item.price }}</p>
+                                            {% if item.product.sku %}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    {% empty %}
+                                    <p class="text-muted">No items found in this order.</p>
+                                    {% endfor %}
+                                </div>
+
+                                <!-- Summary -->
+                                <div class="col-md-4">
+                                    <div class="eco-summary-card p-3 rounded">
+                                        <h6 class="fw-semibold mb-3 text-eco-dark">Order Summary</h6>
+                                       
+                                        {% if order.discount_amount > 0 %}
+                                        <div class="d-flex justify-content-between mb-1 text-success">
+                                            <span>Discount</span>
+                                            <span>-₹{{ order.discount_amount }}</span>
+                                        </div>
+                                        {% endif %}
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span>Shipping</span>
+                                            <span>
+                                                {% if order.shipping_cost > 0 %}
+                                                    ₹{{ order.shipping_cost }}
+                                                {% else %}
+                                                    Free
+                                                {% endif %}
+                                            </span>
+                                        </div>
+                                        {% if order.tax_amount > 0 %}
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span>Tax</span>
+                                            <span>₹{{ order.tax_amount }}</span>
+                                        </div>
+                                        {% endif %}
+                                        <hr>
+                                        <div class="d-flex justify-content-between fw-bold">
+                                            <span>Total {% if order.status == 'cancelled' %}(Would have been){% endif %}</span>
+                                            <span class="text-eco-primary">₹{{ order.total_amount }}</span>
+                                        </div>
+
+                                        <!-- Payment Method -->
+                                        <h6 class="fw-semibold mt-4 mb-2 text-eco-dark">Payment Method</h6>
+                                        <p class="small">
+                                            {% if order.payment_method %}
+                                                {{ order.payment_method }}
+                                            {% else %}
+                                                Not specified
+                                            {% endif %}
+                                        </p>
+
+                                        <!-- Shipping Address -->
+                                        <h6 class="fw-semibold mt-4 mb-2 text-eco-dark">Shipping Address</h6>
+                                        <p class="small eco-address">
+                                            {% if order.full_name %}{{ order.full_name }}<br>{% endif %}
+                                            {{ order.address }}<br>
+                                            {% if order.city %}{{ order.city }}, {% endif %}{% if order.state %}{{ order.state }}{% endif %}
+                                            {% if order.postal_code %}{{ order.postal_code }}{% endif %}<br>
+                                            {{ order.country }}<br>
+                                            Phone: {{ order.phone }}
+                                        </p>
+
+                                        <!-- Order Dates -->
+                                      <div class="mt-3 pt-3 border-top">
+    <small class="text-muted">
+        <i class="bi bi-calendar-event me-1"></i>
+        Order placed: {{ order.created_at|timezone:"Asia/Kolkata"|date:"M d, Y H:i" }} IST<br>
+        {% if order.updated_at %}
+            Last updated: {{ order.updated_at|timezone:"Asia/Kolkata"|date:"M d, Y H:i" }} IST
+        {% endif %}
+    </small>
+</div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+            <nav aria-label="Order history pagination" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">&laquo;</span>
+                    </li>
+                    {% endif %}
+
+                    {% for i in page_obj.paginator.page_range %}
+                        {% if page_obj.number == i %}
+                        <li class="page-item active" aria-current="page">
+                            <span class="page-link">{{ i }}</span>
+                        </li>
+                        {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">&raquo;</span>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+
+            {% else %}
+            <!-- Empty State -->
+            <div class="eco-empty-state text-center py-5">
+                <div class="empty-state-icon mb-4">
+                    <strong class="bi bi-heart" style="font-size: 2rem;">📭</strong>
+                </div>
+                <h3 class="h4 mb-3 text-eco-dark">No orders yet</h3>
+                <p class="text-muted mb-4 mx-auto" style="max-width: 500px;">Your order history will appear here after you make your first purchase.</p>
+                <a href="{% url 'product_list' %}" class="btn btn-eco-primary">
+                    <i class="bi bi-search me-2"></i> Browse Eco-Friendly Products
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --eco-primary: #2E8B57;
+        --eco-primary-dark: #1D5C3A;
+        --eco-primary-light: #43C380;
+        --eco-secondary: #3A6351;
+        --eco-accent: #F0F8F4;
+        --eco-text: #2D3A34;
+        --eco-light-bg: #F9FBF8;
+        --eco-border: #DDE5DF;
+        --eco-card-shadow: 0 4px 20px rgba(46, 139, 87, 0.08);
+        --eco-card-shadow-hover: 0 10px 30px rgba(46, 139, 87, 0.15);
+        --eco-gradient: linear-gradient(135deg, #2E8B57 0%, #3A6351 100%);
+    }
+    
+    .wishlist-header-decoration {
+        margin: 1.5rem 0;
+    }
+    
+    .leaf-decoration {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    
+    .leaf-decoration i {
+        color: var(--eco-primary-light);
+        font-size: 1.5rem;
+        animation: float 3s infinite ease-in-out;
+    }
+    
+    .leaf-decoration i:nth-child(2) {
+        animation-delay: 0.5s;
+    }
+    
+    .leaf-decoration i:nth-child(3) {
+        animation-delay: 1s;
+    }
+    
+    .btn-eco-outline {
+        border: 2px solid var(--eco-primary);
+        color: var(--eco-primary);
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        background: transparent;
+    }
+    
+    .btn-eco-outline:hover {
+        background-color: var(--eco-primary);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(46, 139, 87, 0.2);
+    }
+    
+    .btn-eco-primary {
+        background: var(--eco-gradient);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-eco-primary:hover {
+        background: linear-gradient(135deg, #1D5C3A 0%, #2D4A3D 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(46, 139, 87, 0.3);
+    }
+    
+    .eco-empty-state {
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 16px;
+        box-shadow: var(--eco-card-shadow);
+        margin: 2rem 0;
+    }
+    
+    .empty-state-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--eco-accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    
+    .empty-state-icon i {
+        font-size: 2.5rem;
+        color: var(--eco-primary);
+    }
+    
+    /* Accordion styling */
+    .eco-accordion .accordion-button:not(.collapsed) {
+        background-color: rgba(46, 139, 87, 0.05);
+        color: #2e8b57;
+        border-color: #2e8b57;
+    }
+
+    .eco-accordion-item {
+        border: 1px solid var(--eco-border);
+        border-radius: 16px !important;
+        overflow: hidden;
+        box-shadow: var(--eco-card-shadow);
+        transition: all 0.3s ease;
+    }
+    
+    .eco-accordion-item:hover {
+        box-shadow: var(--eco-card-shadow-hover);
+    }
+
+    .eco-product-img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border: 1px solid var(--eco-border);
+        border-radius: 8px;
+    }
+
+    .eco-product-placeholder {
+        width: 80px;
+        height: 80px;
+        background-color: var(--eco-accent);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .eco-summary-card {
+        background-color: var(--eco-accent);
+        border: 1px solid var(--eco-border);
+        border-radius: 12px;
+    }
+
+    .eco-order-item {
+        transition: all 0.2s ease;
+        padding: 0.5rem;
+        border-radius: 8px;
+    }
+
+    .eco-order-item:hover {
+        background-color: var(--eco-accent);
+    }
+
+    .eco-address {
+        line-height: 1.6;
+        color: var(--eco-secondary);
+    }
+    
+    /* Pagination styling */
+    .page-link {
+        color: var(--eco-primary);
+        border: 1px solid var(--eco-border);
+        margin: 0 2px;
+        border-radius: 8px;
+    }
+    
+    .page-item.active .page-link {
+        background-color: var(--eco-primary);
+        border-color: var(--eco-primary);
+    }
+    
+    .page-link:hover {
+        color: var(--eco-primary-dark);
+        background-color: var(--eco-accent);
+        border-color: var(--eco-primary);
+    }
+    
+    /* Animations */
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    .eco-empty-state .empty-state-icon i {
+        animation: pulse 2s infinite ease-in-out;
+    }
+    
+    @media (max-width: 768px) {
+        .d-flex.justify-content-between.align-items-center.mb-5 {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .d-flex.justify-content-between.align-items-center.mb-5 > div:last-child {
+            margin-top: 1.5rem;
+        }
+    }
+</style>
+
+<script>
+    // Add subtle animations to accordion items
+    document.addEventListener('DOMContentLoaded', function() {
+        const accordionItems = document.querySelectorAll('.eco-accordion-item');
+        
+        accordionItems.forEach((item, index) => {
+            // Staggered appearance animation
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+            }, 100 * index);
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,898 @@
+{% extends 'base.html' %}
+{% load static %}
+<title>{% block title %}Tree Plantation - EcoTech{% endblock %}</title>
+
+{% block content %}
+  <style>
+    :root {
+      --forest-green: #2E8B57;
+      --earth-brown: #8B4513;
+      --leaf-green: #4CAF50;
+      --sky-blue: #87CEEB;
+      --sun-yellow: #FFD700;
+      --light-beige: #F5F5DC;
+      --dark-green: #1B5E20;
+      --white: #ffffff;
+      --transition: all 0.4s ease;
+    }
+    
+    .ecotech-content {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-beige);
+      color: #333;
+      line-height: 1.6;
+      padding-top: 0;
+    }
+    
+    /* Nature-inspired hero section */
+    .hero-section {
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url('https://plus.unsplash.com/premium_photo-1679366696753-36985ca51268?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjV8fHRyZWUlMjBwbGFudGF0aW9ufGVufDB8fDB8fHww') no-repeat center/cover;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 70px;
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      padding: 2rem;
+      animation: fadeInUp 1s ease-out;
+      z-index: 2;
+    }
+    
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      color: var(--white);
+    }
+    
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .btn-nature {
+      display: inline-block;
+      background: var(--forest-green);
+      color: var(--white);
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 2px solid var(--forest-green);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0 10px;
+    }
+    
+    .btn-nature:hover {
+      background: transparent;
+      color: var(--forest-green);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    
+    .btn-nature.secondary {
+      background: var(--earth-brown);
+      border-color: var(--earth-brown);
+    }
+    
+    .btn-nature.secondary:hover {
+      color: var(--earth-brown);
+    }
+    
+    /* Curved section divider */
+    .curve-divider {
+      position: relative;
+      height: 80px;
+      background: var(--light-beige);
+      margin-top: -40px;
+      z-index: 1;
+      clip-path: ellipse(100% 100% at 50% 0%);
+    }
+    
+    .ecotech-section {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 5px;
+      background: var(--forest-green);
+      border-radius: 3px;
+    }
+    
+    /* Tree-inspired cards */
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .tree-card {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      border-top: 5px solid var(--forest-green);
+    }
+    
+    .tree-card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: var(--forest-green);
+      opacity: 0.1;
+      transition: var(--transition);
+      z-index: 0;
+    }
+    
+    .tree-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+    
+    .tree-card:hover:before {
+      height: 100%;
+    }
+    
+    .tree-icon {
+      font-size: 3rem;
+      color: var(--forest-green);
+      margin-bottom: 1.5rem;
+      transition: var(--transition);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .tree-card:hover .tree-icon {
+      transform: scale(1.2) rotate(5deg);
+      color: var(--dark-green);
+    }
+    
+    .tree-card h2 {
+      margin-bottom: 1rem;
+      color: var(--dark-green);
+      position: relative;
+      z-index: 1;
+      font-weight: 700;
+    }
+    
+    .tree-card p {
+      color: #666;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Nature stats section */
+    .nature-stats {
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 2rem;
+      clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
+      margin: 4rem 0;
+    }
+    
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .stat-item {
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition);
+    }
+    
+    .stat-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      display: block;
+      color: var(--sun-yellow);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+    
+    /* Growth animation */
+    .growth-animation {
+      position: relative;
+      height: 80px;
+      margin: 2rem auto;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .tree-silhouette {
+      font-size: 3.5rem;
+      color: var(--forest-green);
+      animation: grow 2s ease-out;
+      text-shadow: 0 0 10px rgba(46, 139, 87, 0.5);
+    }
+    
+    @keyframes grow {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* EcoTech specific content */
+    .ecotech-details {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      margin: 2.5rem 0;
+    }
+    
+    .ecotech-details h2 {
+      color: var(--dark-green);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .ecotech-details p {
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+    
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(46, 139, 87, 0.05);
+      border-radius: 10px;
+    }
+    
+    .feature-icon {
+      font-size: 1.5rem;
+      color: var(--forest-green);
+      min-width: 30px;
+    }
+    
+    .upcoming-events {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      margin: 2.5rem 0;
+    }
+    
+    .event-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .event-card {
+      background: var(--light-beige);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 5px solid var(--forest-green);
+    }
+    
+    .event-date {
+      font-weight: 700;
+      color: var(--forest-green);
+      margin-bottom: 0.5rem;
+    }
+    
+    .event-location {
+      color: var(--earth-brown);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+      
+      .cards-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-section {
+        margin-top: 70px;
+        height: 50vh;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+      }
+      
+      .curve-divider {
+        height: 50px;
+        margin-top: -25px;
+      }
+      
+      .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .btn-nature {
+        margin: 5px 0;
+        padding: 10px 25px;
+        font-size: 0.9rem;
+      }
+      
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+    }
+         
+  /*footer*/
+  
+footer {
+  background-color: #004d40;
+  color: white;
+  padding: 2rem 1rem 0;
+  width: 100%;
+  margin-top: 0; /* Remove any top margin */
+}
+
+.link {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.listfoot {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 120px;
+  padding: 0.5rem;
+}
+
+.column p {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.column p:hover {
+  color: #b2dfdb;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.navbar {
+  flex: 1;
+  min-width: 200px;
+}
+
+.all {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.download-app {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.download-app img {
+  height: 40px;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+ .social-icons {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+  }
+  
+  .social-icons a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: #004d40; /* Your brand color */
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+  }
+  
+  .social-svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+    transition: all 0.3s ease;
+  }
+  
+  /* Hover Effects */
+  .social-icons a:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* Individual Brand Colors on Hover */
+  .social-icons a:hover .social-svg {
+    transform: scale(1.2);
+  }
+  
+  .social-icons a:hover:nth-child(1) { background: #1877f2; } /* Facebook */
+  .social-icons a:hover:nth-child(2) { background: #1da1f2; } /* Twitter */
+  .social-icons a:hover:nth-child(3) { background: #e1306c; } /* Instagram */
+  .social-icons a:hover:nth-child(4) { background: #0077b5; } /* LinkedIn */
+  .social-icons a:hover:nth-child(5) { background: #ff0000; } /* YouTube */
+  
+  /* Special Instagram Gradient */
+  .social-icons a:nth-child(3) .social-svg {
+    fill: url(#insta-gradient);
+  }
+  
+  .social-icons a:nth-child(3):hover .social-svg {
+    fill: white;
+  }
+  
+  /* Pulse Animation */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .social-icons a:hover {
+    animation: pulse 0.5s ease;
+  }
+ 
+  /* Instagram specific styles */
+  .social-icons a.instagram {
+    background: #004d40; /* Dark green by default */
+  }
+  
+  .social-icons a.instagram svg {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .social-icons a.instagram:hover {
+    background: #E1306C; /* Instagram pink */
+    animation: insta-pulse 0.5s ease;
+  }
+@media (max-width: 768px) {
+  .listfoot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .foot {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .download-app {
+    order: 1;
+  }
+  
+  .navbar {
+    order: 2;
+  }
+  
+  .social-icons {
+    order: 3;
+  }
+}
+
+
+/*footer buttons*/
+
+  .listfoot {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  .listfoot .column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  
+.footer-link {
+  color: #f8f9fa;              /* white text */
+  text-decoration: none;       /* no underline */
+  font-weight: 500;            /* slightly bolder */
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff; /* pure white */
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 
+               0 0 12px rgba(255, 255, 255, 0.4);
+}
+  </style>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <div class="ecotech-content">
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1>EcoTech Tree Plantation Drives</h1>
+        <p>Restoring ecosystems and combating climate change through strategic reforestation</p>
+      </div>
+    </div>
+
+    <div class="curve-divider"></div>
+
+    <div class="ecotech-section" id="projects">
+      <h2 class="section-title">Our Reforestation Mission</h2>
+      <div class="growth-animation">
+        <div class="tree-silhouette">🌿</div>
+      </div>
+      
+      <div class="ecotech-details fade-in">
+        <h2>About EcoTech's Tree Plantation Initiative</h2>
+        <p>Since 2018, EcoTech has been at the forefront of urban and rural reforestation efforts. Our scientifically-planned plantation drives focus on restoring native ecosystems, increasing urban green cover, and creating sustainable habitats for local wildlife.</p>
+        
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h3>Native Species Focus</h3>
+              <p>We prioritize planting native tree species that are best suited to local conditions and support biodiversity.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h3>Scientific Approach</h3>
+              <p>Our planting strategies are developed in consultation with environmental scientists and ecologists.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h3>Community Engagement</h3>
+              <p>We work closely with local communities to ensure long-term maintenance and survival of planted trees.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h3>Technology Integration</h3>
+              <p>Using drone mapping and GIS technology to identify optimal planting locations and monitor growth.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h3>Water Conservation</h3>
+              <p>Implementation of water-saving irrigation systems and rainwater harvesting for tree maintenance.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h3>Educational Programs</h3>
+              <p>Conducting workshops and training sessions to raise awareness about environmental conservation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="cards-container">
+        <div class="tree-card fade-in">
+          <div class="tree-icon">🌱</div>
+          <h2>Our Methodology</h2>
+          <p>We employ the Miyawaki technique for creating dense, fast-growing forests in urban areas. Each plantation drive follows a meticulous process from soil preparation to aftercare.</p>
+        </div>
+        <div class="tree-card fade-in">
+          <div class="tree-icon">📈</div>
+          <h2>Environmental Impact</h2>
+          <p>Our 15,000+ trees are estimated to absorb over 375 tons of CO₂ annually while providing habitat for birds, insects, and small mammals.</p>
+        </div>
+        <div class="tree-card fade-in">
+          <div class="tree-icon">👥</div>
+          <h2>Community Impact</h2>
+          <p>Beyond environmental benefits, our projects create green jobs, improve mental wellbeing, and reduce urban heat island effect in participating communities.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nature-stats">
+      <div class="stats-container">
+        <div class="stat-item fade-in">
+          <span class="stat-number" id="counter1" data-target="15000">0</span>
+          <span class="stat-label">Trees Planted</span>
+        </div>
+        <div class="stat-item fade-in">
+          <span class="stat-number" id="counter2" data-target="42">0</span>
+          <span class="stat-label">Cities Covered</span>
+        </div>
+        <div class="stat-item fade-in">
+          <span class="stat-number" id="counter3" data-target="3500">0</span>
+          <span class="stat-label">Active Volunteers</span>
+        </div>
+        <div class="stat-item fade-in">
+          <span class="stat-number" id="counter4" data-target="92">0</span>
+          <span class="stat-label">Survival Rate (%)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ecotech-section" id="achievements">
+      <h2 class="section-title">Our Achievements</h2>
+      
+      <div class="ecotech-details fade-in">
+        <h2>EcoTech's Environmental Impact</h2>
+        <p>Over the past 5 years, EcoTech has made significant contributions to environmental conservation through our tree plantation initiatives:</p>
+        
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">🌳</div>
+            <div>
+              <h3>Urban Forest Creation</h3>
+              <p>Established 12 urban forests across major cities, increasing green cover by 18% in project areas.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🦋</div>
+            <div>
+              <h3>Biodiversity Enhancement</h3>
+              <p>Documented 45% increase in local bird species and 32% increase in pollinator insects in reforested areas.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💧</div>
+            <div>
+              <h3>Water Conservation</h3>
+              <p>Implemented rainwater harvesting systems that save over 2 million liters of water annually for tree maintenance.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📚</div>
+            <div>
+              <h3>Educational Outreach</h3>
+              <p>Conducted 156 workshops reaching over 12,000 students and community members on environmental conservation.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🤝</div>
+            <div>
+              <h3>Community Partnerships</h3>
+              <p>Collaborated with 28 local communities and 15 corporate partners for sustainable plantation drives.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🌍</div>
+            <div>
+              <h3>Carbon Sequestration</h3>
+              <p>Our trees currently sequester approximately 375 tons of CO₂ annually, contributing to climate change mitigation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Footer -->
+<footer>
+    <h3 class="link">Useful Links:</h3>
+ <div class="listfoot">
+  <div class="column"> 
+    <a href="{% url 'about' %}" class="footer-link">About</a> 
+    <a href="{% url 'contact' %}" class="footer-link">Contact</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'privacy' %}" class="footer-link">Privacy</a> 
+    <a href="{% url 'careers' %}" class="footer-link">Careers</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'partner' %}" class="footer-link">Partner</a> 
+    <a href="{% url 'franchise' %}" class="footer-link">Franchise</a>
+  </div>
+</div>
+
+
+    <div class="foot">
+      <div class="all">
+        <p class="all">© 2025 EcoTech. All Rights Reserved.</p>
+      </div>
+      <div class="download-app">
+        <a href="https://en.wikipedia.org/wiki/App_Store_(Apple)">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+        </a>
+        <a href="https://play.google.com/">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/512px-Google_Play_Store_badge_EN.svg.png" alt="Google Play">
+        </a>
+      </div>
+  <div class="social-icons">
+  <a href="https://facebook.com" aria-label="Facebook">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.05-.5 7-4.76 7-9.95z"/>
+    </svg>
+  </a>
+  
+  <a href="https://twitter.com" aria-label="Twitter">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+    </svg>
+  </a>
+  
+
+<div class="social-icons">
+  <!-- Other social icons -->
+  <a href="https://instagram.com" aria-label="Instagram" class="instagram">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="white"/>
+    </svg>
+  </a>
+  <!-- Other social icons -->
+</div>
+  
+  <a href="https://linkedin.com" aria-label="LinkedIn">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+    </svg>
+  </a>
+  
+  <a href="https://youtube.com" aria-label="YouTube">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/>
+    </svg>
+  </a>
+</div>
+
+    </div>
+  </footer> 
+  <script>
+    // Intersection Observer for fade-in elements
+    const elements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          // If it's a stat item, start the counter
+          if (entry.target.classList.contains('stat-item')) {
+            const counterId = entry.target.querySelector('.stat-number').id;
+            const target = parseInt(entry.target.querySelector('.stat-number').getAttribute('data-target'));
+            animateCounter(counterId, target);
+          }
+        }
+      });
+    }, { threshold: 0.1 });
+
+    elements.forEach(element => observer.observe(element));
+
+    // Counter animation function
+    function animateCounter(id, target) {
+      let current = 0;
+      const increment = target / 100;
+      const element = document.getElementById(id);
+      
+      // Check if we've already animated this counter
+      if (element.getAttribute('data-animated') === 'true') return;
+      element.setAttribute('data-animated', 'true');
+      
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          clearInterval(timer);
+          element.textContent = target + (id === 'counter4' ? '%' : '+');
+        } else {
+          element.textContent = Math.floor(current) + (id === 'counter4' ? '%' : '+');
+        }
+      }, 20);
+    }
+  </script>
+{% endblock %}

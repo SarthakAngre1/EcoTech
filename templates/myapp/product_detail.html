@@ -1,0 +1,887 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Product Details - ({{ product.name }}) - Ecotech{% endblock %}
+
+{% block content %}
+<!-- Fixed top spacing solutions -->
+<div class="container" style="padding-top: 80px; min-height: 100vh;">
+   
+    <!-- Rest of your content remains the same -->
+    <div class="card shadow-sm border-0 eco-product-card mt-3">
+        <div class="row g-0">
+            <!-- Image Gallery Column -->
+            <div class="col-md-5">
+                {% if product.images.all %}
+                <div class="product-gallery p-3">
+                    <!-- Main Image Display with fixed container -->
+                    <div class="main-image-container mb-3">
+                        <img id="main-product-image" 
+                             src="{{ product.images.first.image.url }}" 
+                             class="img-fluid rounded-start main-product-img" 
+                             alt="{{ product.name }}"
+                             data-zoomable>
+                    </div>
+                    
+                    <!-- Thumbnail Navigation -->
+                    <div class="thumbnail-container d-flex flex-wrap gap-2">
+                        {% for img in product.images.all %}
+                        <div class="thumbnail {% if forloop.first %}active{% endif %}" 
+                             data-image-src="{{ img.image.url }}">
+                            <img src="{{ img.image.url }}" 
+                                 class="img-thumbnail thumbnail-img" 
+                                 alt="Thumbnail {{ forloop.counter }}"
+                                 style="cursor: pointer;">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                    <div class="p-3">
+                        <img src="{% static 'images/default-product.jpg' %}" 
+                             class="img-fluid rounded-start main-product-img" 
+                             alt="No image available">
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Product Info Column -->
+            <div class="col-md-7">
+                <div class="card-body h-100 d-flex flex-column p-4">
+                    <h2 class="card-title text-eco-dark">{{ product.name }}</h2>
+                    
+                    <!-- Rating Section -->
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="rating">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= product.average_rating %}
+                                    <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                    <i class="far fa-star text-warning"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <span class="ms-2 text-muted">{{ product.review_count }} </span>
+                    </div>
+                    
+                    <!-- Pricing -->
+                    <div class="pricing mb-3">
+                        <h3 class="text-eco-primary mb-0">₹{{ product.price|floatformat:2 }}</h3>
+                        {% if product.original_price %}
+                            <del class="text-muted">₹{{ product.original_price|floatformat:2 }}</del>
+                            <span class="badge bg-eco-warning ms-2">Save {{ product.discount_percentage }}%</span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div class="product-details mb-3">
+                        <p class="card-text">{{ product.description }}</p>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="action-buttons mt-auto pt-3">
+                        <div class="d-flex flex-wrap gap-2">
+                            {% if request.user.is_authenticated %}
+                                <!-- Cart Button - Using Django URL with fallback to AJAX -->
+                                <button class="btn btn-eco-primary btn-lg flex-fill add-to-cart-btn" 
+                                        data-product-id="{{ product.id }}"
+                                        data-cart-url="{% url 'add_to_cart' product.id %}">
+                                    <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                </button>
+                                
+                                <!-- Wishlist Button with AJAX -->
+                                {% if product_in_wishlist %}
+                                    <button class="btn btn-eco-success btn-lg flex-fill" disabled>
+                                        <i class="bi bi-heart-fill me-2"></i>In Wishlist
+                                    </button>
+                                {% else %}
+                                    <button class="btn btn-eco-outline btn-lg flex-fill add-to-wishlist-btn" 
+                                            data-product-id="{{ product.id }}"
+                                            data-wishlist-url="{% url 'add_to_wishlist' product.id %}">
+                                        <i class="bi bi-heart me-2"></i>Add to Wishlist
+                                    </button>
+                                {% endif %}
+                            {% else %}
+                                <a href="{% url 'login' %}?next={% url 'product_detail' product.id %}" class="btn btn-eco-primary btn-lg flex-fill">
+                                    <i class="bi bi-cart-plus me-2"></i>Login to Purchase
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Info -->
+                    <div class="product-meta mt-3 pt-3 border-top">
+                        <div class="row small text-muted">
+                            <div class="col-md-6">
+                                <div><i class="bi bi-folder me-2"></i> Category: {{ product.category.name }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div><i class="bi bi-truck me-2"></i> Free shipping</div>
+                                <div><i class="bi bi-arrow-clockwise me-2"></i> 30-day return policy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Product Tabs for Additional Information -->
+    <div class="mt-5">
+        <ul class="nav nav-tabs" id="productTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">Description</button>
+            </li>
+        </ul>
+        <div class="tab-content p-4 border-start border-end border-bottom rounded-bottom" id="productTabsContent">
+            <div class="tab-pane fade show active" id="description" role="tabpanel">
+                <p>{{ product.description }}</p>
+                {% if product.additional_description %}
+                    <p>{{ product.additional_description }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container for Notifications -->
+<div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 9999; margin-top: 80px;"></div>
+
+<!-- Footer -->
+<footer>
+    <h3 class="link">Useful Links:</h3>
+ <div class="listfoot">
+  <div class="column"> 
+    <a href="{% url 'about' %}" class="footer-link">About</a> 
+    <a href="{% url 'contact' %}" class="footer-link">Contact</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'privacy' %}" class="footer-link">Privacy</a> 
+    <a href="{% url 'careers' %}" class="footer-link">Careers</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'partner' %}" class="footer-link">Partner</a> 
+    <a href="{% url 'franchise' %}" class="footer-link">Franchise</a>
+  </div>
+</div>
+
+
+    <div class="foot">
+      <div class="all">
+        <p class="all">© 2025 EcoTech. All Rights Reserved.</p>
+      </div>
+      <div class="download-app">
+        <a href="https://en.wikipedia.org/wiki/App_Store_(Apple)">
+  <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" 
+       alt="Download on the App Store" 
+       style="height: 40px;">
+       </a>
+        <a href="https://play.google.com/">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/512px-Google_Play_Store_badge_EN.svg.png" alt="Google Play">
+        </a>
+      </div>
+  <div class="social-icons">
+  <a href="https://facebook.com" aria-label="Facebook">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.05-.5 7-4.76 7-9.95z"/>
+    </svg>
+  </a>
+  
+  <a href="https://twitter.com" aria-label="Twitter">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+    </svg>
+  </a>
+  
+
+<div class="social-icons">
+  <!-- Other social icons -->
+  <a href="https://instagram.com" aria-label="Instagram" class="instagram">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="white"/>
+    </svg>
+  </a>
+  <!-- Other social icons -->
+</div>
+  
+  <a href="https://linkedin.com" aria-label="LinkedIn">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+    </svg>
+  </a>
+  
+  <a href="https://youtube.com" aria-label="YouTube">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/>
+    </svg>
+  </a>
+</div>
+
+    </div>
+  </footer>  
+<style>
+    /* Fix for top spacing */
+    body {
+        padding-top: 0 !important;
+    }
+    
+    .container[style*="padding-top"] {
+        padding-top: 80px !important;
+    }
+    
+    /* Eco-Tech Color Scheme */
+    :root {
+        --eco-primary: #2e7d32;
+        --eco-primary-light: #4caf50;
+        --eco-primary-dark: #1b5e20;
+        --eco-secondary: #8bc34a;
+        --eco-accent: #ffc107;
+        --eco-light: #f1f8e9;
+        --eco-dark: #1b5e20;
+        --eco-success: #4caf50;
+        --eco-warning: #ff9800;
+        --eco-danger: #f44336;
+        --eco-outline: #e8f5e9;
+    }
+    
+    /* Fixed Image Container Sizes */
+    .main-image-container {
+        width: 100%;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e9ecef;
+    }
+    
+    .main-product-img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+    
+    .thumbnail-img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    
+    /* Eco-Tech Button Styles */
+    .btn-eco-primary {
+        background-color: var(--eco-primary);
+        border-color: var(--eco-primary);
+        color: white;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-eco-primary:hover {
+        background-color: var(--eco-primary-dark);
+        border-color: var(--eco-primary-dark);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(46, 125, 50, 0.3);
+    }
+    
+    .btn-eco-outline {
+        background-color: transparent;
+        border: 2px solid var(--eco-primary);
+        color: var(--eco-primary);
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-eco-outline:hover {
+        background-color: var(--eco-primary);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(46, 125, 50, 0.3);
+    }
+    
+    .btn-eco-success {
+        background-color: var(--eco-success);
+        border-color: var(--eco-success);
+        color: white;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .badge.bg-eco-warning {
+        background-color: var(--eco-warning) !important;
+        color: white;
+    }
+    
+    .text-eco-primary {
+        color: var(--eco-primary) !important;
+    }
+    
+    .text-eco-dark {
+        color: var(--eco-dark) !important;
+    }
+    
+    .eco-product-card {
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background: white;
+    }
+    
+    .thumbnail {
+        transition: all 0.2s ease;
+        border: 2px solid transparent;
+        border-radius: 8px;
+    }
+    
+    .thumbnail:hover, .thumbnail.active {
+        border-color: var(--eco-primary);
+        transform: scale(1.05);
+    }
+    
+    [data-zoomable] {
+        cursor: zoom-in;
+        transition: transform 0.3s ease;
+        border-radius: 8px;
+    }
+    
+    .product-gallery {
+        position: sticky;
+        top: 180px;
+    }
+    
+    .nav-tabs .nav-link {
+        color: var(--eco-dark);
+        border: none;
+        padding: 12px 24px;
+        font-weight: 500;
+    }
+    
+    .nav-tabs .nav-link.active {
+        color: var(--eco-primary);
+        border-bottom: 3px solid var(--eco-primary);
+        background-color: transparent;
+    }
+    
+    .toast {
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    /* Improved Card Styling */
+    .card-body {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    }
+    
+    .pricing h3 {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    
+    .rating i {
+        font-size: 1.1rem;
+    }
+    
+    .product-meta {
+        background: rgba(241, 248, 233, 0.5);
+        border-radius: 8px;
+        margin-top: 1rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .container {
+            padding-top: 100px !important;
+        }
+        
+        .product-gallery {
+            position: relative;
+            top: 0;
+        }
+        
+        .main-image-container {
+            height: 300px;
+        }
+        
+        .thumbnail-img {
+            width: 60px;
+            height: 60px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .main-image-container {
+            height: 250px;
+        }
+        
+        .btn-lg {
+            padding: 12px 20px;
+            font-size: 1rem;
+        }
+    }
+     
+footer {
+  background-color: #004d40;
+  color: white;
+  padding: 2rem 1rem 0;
+  width: 100%;
+}
+
+.link {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.listfoot {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 120px;
+  padding: 0.5rem;
+}
+
+.column p {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.column p:hover {
+  color: #b2dfdb;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.navbar {
+  flex: 1;
+  min-width: 200px;
+}
+
+.all {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.download-app {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.download-app img {
+  height: 40px;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+ .social-icons {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+  }
+  
+  .social-icons a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: #004d40; /* Your brand color */
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+  }
+  
+  .social-svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+    transition: all 0.3s ease;
+  }
+  
+  /* Hover Effects */
+  .social-icons a:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* Individual Brand Colors on Hover */
+  .social-icons a:hover .social-svg {
+    transform: scale(1.2);
+  }
+  
+  .social-icons a:hover:nth-child(1) { background: #1877f2; } /* Facebook */
+  .social-icons a:hover:nth-child(2) { background: #1da1f2; } /* Twitter */
+  .social-icons a:hover:nth-child(3) { background: #e1306c; } /* Instagram */
+  .social-icons a:hover:nth-child(4) { background: #0077b5; } /* LinkedIn */
+  .social-icons a:hover:nth-child(5) { background: #ff0000; } /* YouTube */
+  
+  /* Special Instagram Gradient */
+  .social-icons a:nth-child(3) .social-svg {
+    fill: url(#insta-gradient);
+  }
+  
+  .social-icons a:nth-child(3):hover .social-svg {
+    fill: white;
+  }
+  
+  /* Pulse Animation */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .social-icons a:hover {
+    animation: pulse 0.5s ease;
+  }
+ 
+  /* Instagram specific styles */
+  .social-icons a.instagram {
+    background: #004d40; /* Dark green by default */
+  }
+  
+  .social-icons a.instagram svg {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .social-icons a.instagram:hover {
+    background: #E1306C; /* Instagram pink */
+    animation: insta-pulse 0.5s ease;
+  }
+@media (max-width: 768px) {
+  .listfoot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .foot {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .download-app {
+    order: 1;
+  }
+  
+  .navbar {
+    order: 2;
+  }
+  
+  .social-icons {
+    order: 3;
+  }
+}
+
+
+/*footer buttons*/
+
+  .listfoot {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  .listfoot .column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  
+.footer-link {
+  color: #f8f9fa;              /* white text */
+  text-decoration: none;       /* no underline */
+  font-weight: 500;            /* slightly bolder */
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff; /* pure white */
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 
+               0 0 12px rgba(255, 255, 255, 0.4);
+}
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Thumbnail functionality
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.getElementById('main-product-image');
+        
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                thumbnails.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                const newSrc = this.getAttribute('data-image-src');
+                mainImage.src = newSrc;
+            });
+        });
+        
+        // Image zoom functionality
+        mainImage.addEventListener('click', function() {
+            if (this.style.transform === 'scale(1.8)') {
+                this.style.transform = 'scale(1)';
+                this.style.cursor = 'zoom-in'; 
+            } else {
+                this.style.transform = 'scale(1.8)';
+                this.style.cursor = 'zoom-out';
+            }
+        });
+        
+        // Add to Cart functionality - FIXED
+        const addToCartBtn = document.querySelector('.add-to-cart-btn');
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                const cartUrl = this.getAttribute('data-cart-url');
+                const csrfToken = getCookie('csrftoken');
+                
+                const originalText = this.innerHTML;
+                this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Adding...';
+                this.disabled = true;
+                
+                // Try multiple approaches to handle different backend implementations
+                const requestData = {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken,
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: `product_id=${productId}&quantity=1`
+                };
+                
+                // First try with JSON
+                fetch(cartUrl, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken,
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify({ 
+                        product_id: productId, 
+                        quantity: 1 
+                    })
+                })
+                .then(response => {
+                    // Check if response is JSON or HTML redirect
+                    const contentType = response.headers.get('content-type');
+                    if (contentType && contentType.includes('application/json')) {
+                        return response.json();
+                    } else {
+                        // If it's not JSON, assume it was successful and redirected
+                        return { success: true, message: 'Product added to cart' };
+                    }
+                })
+                .then(data => {
+                    if (data.success) {
+                        showToast(data.message || 'Product added to cart successfully!', 'success');
+                        
+                        // Update cart count if available
+                        const cartCount = document.querySelector('.cart-count');
+                        if (cartCount && data.cart_count !== undefined) {
+                            cartCount.textContent = data.cart_count;
+                        }
+                    } else {
+                        showToast(data.message || 'Error adding product to cart', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Cart Error:', error);
+                    
+                    // Fallback: Try form submission if AJAX fails
+                    showToast('Adding product to cart...', 'info');
+                    
+                    // Create a form and submit it (traditional Django way)
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = cartUrl;
+                    
+                    const csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = 'csrfmiddlewaretoken';
+                    csrfInput.value = csrfToken;
+                    form.appendChild(csrfInput);
+                    
+                    const productInput = document.createElement('input');
+                    productInput.type = 'hidden';
+                    productInput.name = 'product_id';
+                    productInput.value = productId;
+                    form.appendChild(productInput);
+                    
+                    const quantityInput = document.createElement('input');
+                    quantityInput.type = 'hidden';
+                    quantityInput.name = 'quantity';
+                    quantityInput.value = '1';
+                    form.appendChild(quantityInput);
+                    
+                    document.body.appendChild(form);
+                    form.submit();
+                })
+                .finally(() => {
+                    // Only reset if we're not doing a form submission
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                });
+            });
+        }
+        
+        // Add to Wishlist functionality - FIXED
+        const addToWishlistBtn = document.querySelector('.add-to-wishlist-btn');
+        if (addToWishlistBtn) {
+            addToWishlistBtn.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                const wishlistUrl = this.getAttribute('data-wishlist-url');
+                const csrfToken = getCookie('csrftoken');
+                
+                const originalText = this.innerHTML;
+                this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Adding...';
+                this.disabled = true;
+                
+                fetch(wishlistUrl, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken,
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify({ product_id: productId })
+                })
+                .then(response => {
+                    const contentType = response.headers.get('content-type');
+                    if (contentType && contentType.includes('application/json')) {
+                        return response.json();
+                    } else {
+                        return response.text().then(text => {
+                            // Try to parse as JSON, otherwise assume success
+                            try {
+                                return JSON.parse(text);
+                            } catch {
+                                return { success: true, message: 'Product added to wishlist' };
+                            }
+                        });
+                    }
+                })
+                .then(data => {
+                    if (data.success) {
+                        showToast(data.message || 'Product added to wishlist!', 'success');
+                        
+                        // Update button state
+                        this.innerHTML = '<i class="bi bi-heart-fill me-2"></i>In Wishlist';
+                        this.classList.remove('btn-eco-outline');
+                        this.classList.add('btn-eco-success');
+                        this.disabled = true;
+                    } else {
+                        showToast(data.message || 'Error adding product to wishlist', 'error');
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Wishlist Error:', error);
+                    showToast('Error adding product to wishlist', 'error');
+                    
+                    // Fallback: Traditional form submission
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = wishlistUrl;
+                    
+                    const csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = 'csrfmiddlewaretoken';
+                    csrfInput.value = csrfToken;
+                    form.appendChild(csrfInput);
+                    
+                    const productInput = document.createElement('input');
+                    productInput.type = 'hidden';
+                    productInput.name = 'product_id';
+                    productInput.value = productId;
+                    form.appendChild(productInput);
+                    
+                    document.body.appendChild(form);
+                    form.submit();
+                });
+            });
+        }
+        
+        // Toast notification function
+        function showToast(message, type = 'success') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast show align-items-center text-white bg-${type === 'success' ? 'success' : 'danger'} border-0`;
+            toast.style.marginBottom = '10px';
+            toast.style.maxWidth = '300px';
+            
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">${message}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => { toast.remove(); }, 3000);
+            
+            // Add close functionality
+            toast.querySelector('.btn-close').addEventListener('click', () => {
+                toast.remove();
+            });
+        }
+        
+        // Function to get CSRF token from cookies
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    });
+</script>
+{% endblock %}

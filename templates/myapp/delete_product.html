@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Product - EcoTech{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        padding-top: 73px;
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    /* Background animation elements */
+    .eco-bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+    
+    .eco-particle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.15;
+        animation: float 20s infinite linear;
+    }
+    
+    .eco-leaf {
+        position: absolute;
+        opacity: 0.1;
+        animation: float 25s infinite linear;
+        font-size: 24px;
+        color: #28a745;
+    }
+    
+    .eco-circuit {
+        position: absolute;
+        opacity: 0.07;
+        animation: pulse 15s infinite alternate;
+        border: 1px solid #6f42c1;
+        border-radius: 50%;
+    }
+    
+    @keyframes float {
+        0% {
+            transform: translateY(0) rotate(0deg);
+        }
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+        }
+    }
+    
+    @keyframes pulse {
+        0% {
+            transform: scale(0.5);
+            opacity: 0.05;
+        }
+        100% {
+            transform: scale(1.5);
+            opacity: 0.1;
+        }
+    }
+    
+    .delete-container {
+        max-width: 500px;
+        margin: 2rem auto;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        background: white;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .delete-icon {
+        font-size: 4rem;
+        color: #ff4757;
+        margin-bottom: 1.5rem;
+    }
+    
+    .product-preview {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+    }
+    
+    .product-preview img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+    
+    .product-info {
+        flex: 1;
+    }
+    
+    .warning-text {
+        color: #6c757d;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+    }
+    
+    .btn-delete {
+        background: #ff4757;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-delete:hover {
+        background: #ff2e43;
+        transform: translateY(-2px);
+    }
+    
+    .btn-cancel {
+        background: #6c757d;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-cancel:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+    }
+</style>
+
+<!-- EcoTech Background Animation -->
+<div class="eco-bg-animation" id="ecoAnimation"></div>
+
+<div class="container py-5">
+    <div class="delete-container text-center">
+        <div class="delete-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        
+        <h2 class="mb-3">Delete Product</h2>
+        
+        <p class="warning-text">
+            You are about to permanently delete this product. This action cannot be undone.
+        </p>
+        
+        <div class="product-preview text-start">
+            {% if product.images.all %}
+                <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px; border-radius: 6px;">
+                    <i class="fas fa-box text-secondary"></i>
+                </div>
+            {% endif %}
+
+            <div class="product-info">
+                <strong>{{ product.name }}</strong>
+                <div class="text-muted">₹{{ product.price }}</div>
+            </div>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="d-flex gap-2 justify-content-center mt-4">
+                <button type="submit" class="btn btn-delete text-white">
+                    <i class="fas fa-trash-alt me-2"></i>Delete Product
+                </button>
+                <a href="{% url 'product_list' %}" class="btn btn-cancel text-white">
+                    <i class="fas fa-times me-2"></i>Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ecoAnimation = document.getElementById('ecoAnimation');
+        const colors = ['#28a745', '#20c997', '#17a2b8', '#6f42c1', '#fd7e14'];
+        const leafIcons = ['🌿', '🍃', '🌱', '🎋', '🌲'];
+        
+        // Create particles
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('eco-particle');
+            particle.style.width = Math.random() * 20 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 5) + 's';
+            ecoAnimation.appendChild(particle);
+        }
+        
+        // Create leaves
+        for (let i = 0; i < 15; i++) {
+            const leaf = document.createElement('div');
+            leaf.classList.add('eco-leaf');
+            leaf.textContent = leafIcons[Math.floor(Math.random() * leafIcons.length)];
+            leaf.style.left = Math.random() * 100 + '%';
+            leaf.style.top = Math.random() * 100 + '%';
+            leaf.style.animationDuration = (Math.random() * 25 + 15) + 's';
+            leaf.style.animationDelay = (Math.random() * 5) + 's';
+            ecoAnimation.appendChild(leaf);
+        }
+        
+        // Create circuit elements
+        for (let i = 0; i < 10; i++) {
+            const circuit = document.createElement('div');
+            circuit.classList.add('eco-circuit');
+            circuit.style.width = Math.random() * 100 + 50 + 'px';
+            circuit.style.height = circuit.style.width;
+            circuit.style.left = Math.random() * 100 + '%';
+            circuit.style.top = Math.random() * 100 + '%';
+            circuit.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            circuit.style.animationDelay = (Math.random() * 5) + 's';
+            ecoAnimation.appendChild(circuit);
+        }
+    });
+</script>
+{% endblock %}

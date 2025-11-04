@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+{% block title %}Application Submitted - EcoTech{% endblock %}
+
+{% block content %}
+<div class="page-container">
+  <div class="success-container">
+    <div class="success-card">
+      <!-- Animated Success Icon -->
+      <div class="success-icon">
+        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+
+      <!-- Success Message -->
+      <div class="success-content">
+        <h1>Application Submitted Successfully!</h1>
+        <p>Thank you for your interest in joining the EcoTech team. We've received your application and will review it carefully.</p>
+        <p>You should receive a confirmation email shortly. We'll be in touch if your qualifications match our requirements.</p>
+        
+        <!-- EcoTech Branding -->
+        <div class="ecotech-brand">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 3.33334C10.8 3.33334 3.33334 10.8 3.33334 20C3.33334 29.2 10.8 36.6667 20 36.6667C29.2 36.6667 36.6667 29.2 36.6667 20C36.6667 10.8 29.2 3.33334 20 3.33334ZM16.6667 28.3333L8.33334 20L10.6833 17.65L16.6667 23.6167L29.3167 10.9667L31.6667 13.3333L16.6667 28.3333Z" fill="#2e7d32"/>
+          </svg>
+          <span>EcoTech Sustainability</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="success-actions">
+        <a href="{% url 'apply_job' %}" class="btn btn-primary">
+          <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M12 2.25a.75.75 0 01.75.75v11.69l3.22-3.22a.75.75 0 111.06 1.06l-4.5 4.5a.75.75 0 01-1.06 0l-4.5-4.5a.75.75 0 111.06-1.06l3.22 3.22V3a.75.75 0 01.75-.75zm-9 13.5a.75.75 0 01.75.75v2.25a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5V16.5a.75.75 0 011.5 0v2.25a3 3 0 01-3 3H5.25a3 3 0 01-3-3V16.5a.75.75 0 01.75-.75z" clip-rule="evenodd" />
+          </svg>
+          Apply for Another Position
+        </a>
+        
+        <a href="{% url 'careers' %}" class="btn btn-secondary">
+          <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M7.5 3.75A1.5 1.5 0 006 5.25v13.5a1.5 1.5 0 001.5 1.5h6a1.5 1.5 0 001.5-1.5V15a.75.75 0 011.5 0v3.75a3 3 0 01-3 3h-6a3 3 0 01-3-3V5.25a3 3 0 013-3h6a3 3 0 013 3V9A.75.75 0 0115 9V5.25a1.5 1.5 0 00-1.5-1.5h-6zm10.72 4.72a.75.75 0 011.06 0l3 3a.75.75 0 010 1.06l-3 3a.75.75 0 11-1.06-1.06l1.72-1.72H9a.75.75 0 010-1.5h10.94l-1.72-1.72a.75.75 0 010-1.06z" clip-rule="evenodd" />
+          </svg>
+          Back to Careers Page
+        </a>
+      </div>
+
+      <!-- Next Steps Info -->
+      <div class="next-steps">
+        <h3>What Happens Next?</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Application Review</h4>
+              <p>Our hiring team will carefully review your application</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Interview Process</h4>
+              <p>If selected, we'll contact you to schedule an interview</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Final Decision</h4>
+              <p>We'll notify you of our decision within 2-3 weeks</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* EcoTech Color Scheme */
+  :root {
+    --primary: #2e7d32;
+    --primary-dark: #1b5e20;
+    --primary-light: #4caf50;
+    --primary-lighter: #81c784;
+    --primary-lightest: #e8f5e9;
+    --secondary: #0277bd;
+    --text: #333333;
+    --text-light: #666666;
+    --border: #e0e0e0;
+    --background: #f8f9fa;
+    --white: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Page Container */
+  .page-container {
+    margin-top: 74px;
+    min-height: calc(100vh - 74px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-lightest) 0%, var(--white) 100%);
+    padding: 2rem 1rem;
+  }
+
+  .success-container {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .success-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+  }
+
+  /* Success Icon Animation */
+  .success-icon {
+    margin: 0 auto 2rem;
+    width: 120px;
+    height: 120px;
+  }
+
+  .checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+    stroke: var(--primary);
+    fill: none;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+  }
+
+  .checkmark {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: block;
+    stroke-width: 2;
+    stroke: var(--white);
+    stroke-miterlimit: 10;
+    margin: 0 auto;
+    box-shadow: inset 0px 0px 0px var(--primary);
+    animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+  }
+
+  .checkmark-check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+  }
+
+  @keyframes stroke {
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes scale {
+    0%, 100% {
+      transform: none;
+    }
+    50% {
+      transform: scale3d(1.1, 1.1, 1);
+    }
+  }
+
+  @keyframes fill {
+    100% {
+      box-shadow: inset 0px 0px 0px 60px var(--primary);
+    }
+  }
+
+  /* Success Content */
+  .success-content h1 {
+    color: var(--primary-dark);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .success-content p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .ecotech-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--primary-lightest);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    margin: 1.5rem 0;
+  }
+
+  .ecotech-brand span {
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  /* Action Buttons */
+  .success-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2.5rem 0 3rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4);
+  }
+
+  .btn-secondary {
+    background: var(--white);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--primary-lightest);
+    transform: translateY(-2px);
+  }
+
+  .btn-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Next Steps */
+  .next-steps {
+    background: var(--primary-lightest);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+
+  .next-steps h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .steps {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: space-between;
+  }
+
+  .step {
+    flex: 1;
+    text-align: center;
+  }
+
+  .step-number {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin: 0 auto 1rem;
+    font-size: 1.2rem;
+  }
+
+  .step-content h4 {
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .step-content p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .success-card {
+      padding: 2rem 1.5rem;
+    }
+    
+    .success-content h1 {
+      font-size: 2rem;
+    }
+    
+    .success-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+    
+    .steps {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .step {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 1rem;
+    }
+    
+    .step-number {
+      margin: 0;
+      flex-shrink: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .success-card {
+      padding: 1.5rem 1rem;
+    }
+    
+    .success-content h1 {
+      font-size: 1.75rem;
+    }
+    
+    .success-icon {
+      width: 100px;
+      height: 100px;
+    }
+    
+    .checkmark {
+      width: 100px;
+      height: 100px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add subtle entrance animations
+    const elements = document.querySelectorAll('.success-content, .success-actions, .next-steps');
+    
+    elements.forEach((element, index) => {
+      element.style.opacity = '0';
+      element.style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        element.style.opacity = '1';
+        element.style.transform = 'translateY(0)';
+      }, 300 + (index * 200));
+    });
+    
+    // Add hover effects to buttons
+    const buttons = document.querySelectorAll('.btn');
+    
+    buttons.forEach(button => {
+      button.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-2px)';
+      });
+      
+      button.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+  });
+</script>
+{% endblock %}

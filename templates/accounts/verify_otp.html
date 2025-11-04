@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+{% block title %}Verify OTP - EcoTech{% endblock %}
+
+{% block content %}
+<style>
+      :root {
+    --ecotech-primary: #2E8B57;
+    --ecotech-primary-dark: #1F6B47;
+    --ecotech-primary-light: #4CAF7D;
+    --ecotech-secondary: #8BC34A;
+    --ecotech-accent: #FFC107;
+    --ecotech-background: #F8FDF9;
+    --ecotech-surface: #FFFFFF;
+    --ecotech-text: #000000; /* default text black */
+    --ecotech-text-light: #718096;
+    --ecotech-border: #E2E8F0;
+    --ecotech-error: #E53E3E;
+    --ecotech-success: #38A169;
+    --ecotech-gradient: linear-gradient(135deg, var(--ecotech-primary) 0%, var(--ecotech-secondary) 100%);
+    --ecotech-radius-md: 12px;
+    --ecotech-radius-xl: 24px;
+    --ecotech-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --ecotech-shadow-xl: 0 20px 25px rgba(46, 139, 87, 0.15);
+}
+
+/* Base Styles */
+.accounts-container {
+    min-height: 100vh;
+    background: var(--ecotech-background);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    border-radius: var(--ecotech-radius-xl);
+    background: var(--ecotech-surface);
+    box-shadow: var(--ecotech-shadow-xl);
+    overflow: hidden;
+    transition: var(--ecotech-transition);
+}
+
+.card-header.bg-success {
+    background: var(--ecotech-gradient) !important;
+    border: none;
+    padding: 2.5rem 2rem !important;
+}
+
+.card-header h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem !important;
+}
+
+.card-body {
+    padding: 2.5rem 2rem !important;
+}
+
+/* Form Elements - Inputs always black text */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="username"],
+#id_email_or_username,
+#id_password,
+#id_username,
+#id_email,
+#id_password1,
+#id_password2,
+#id_new_password1,
+#id_new_password2,
+#id_otp,
+#id_code {
+    border: 2px solid var(--ecotech-border);
+    border-radius: var(--ecotech-radius-md);
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    background: var(--ecotech-surface);
+    color: #000000 !important; /* always black */
+    width: 100%;
+    margin-bottom: 1rem;
+    transition: var(--ecotech-transition);
+}
+
+input:focus {
+    border-color: var(--ecotech-primary);
+    box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+    outline: none;
+}
+
+input:hover {
+    border-color: var(--ecotech-primary-light);
+}
+
+/* Placeholder color */
+::placeholder {
+    color: var(--ecotech-text-light);
+    opacity: 0.7;
+}
+
+/* Buttons */
+.btn-success {
+    background: var(--ecotech-gradient);
+    border: none;
+    border-radius: var(--ecotech-radius-md);
+    padding: 1rem 2rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--ecotech-transition);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+}
+
+/* Links */
+.text-success {
+    color: var(--ecotech-primary);
+}
+
+.text-success:hover {
+    color: var(--ecotech-primary-dark);
+    text-decoration: underline;
+}
+
+/* Error and Success States */
+.form-control.is-invalid, input.is-invalid {
+    border-color: var(--ecotech-error);
+}
+
+.form-control.is-valid, input.is-valid {
+    border-color: var(--ecotech-success);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .card-body, .card-header.bg-success {
+        padding: 2rem 1.5rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-body, .card-header.bg-success {
+        padding: 1.5rem 1rem !important;
+    }
+    .btn-success {
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+    }
+    input {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+}
+</style>
+<div class="container mt-5 pt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-warning text-dark text-center py-4">
+          <h3 class="mb-0">Verify Your Email</h3>
+          <p class="mb-0">We sent a code to your email</p>
+        </div>
+        <div class="card-body p-4">
+
+      
+          <div class="text-center mb-4">
+            <h5 class="text-muted">Time remaining:</h5>
+            <div id="countdown" class="display-6 text-success fw-bold">05:00</div>
+          </div>
+
+          <form method="post" id="otp-form">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Enter 6-digit OTP *</label>
+              <input type="text" name="otp" class="form-control" maxlength="6" pattern="[0-9]{6}" required
+                     title="Enter 6 digits">
+            </div>
+            <button type="submit" class="btn btn-success w-100 py-2 fw-semibold mb-3">Verify & Create Account</button>
+          </form>
+
+          <div class="text-center">
+            <button id="resend-btn" class="btn btn-outline-secondary w-100" disabled>
+              Resend OTP (<span id="resend-timer">300</span>s)
+            </button>
+          </div>
+
+          <div class="text-center mt-3">
+            <a href="{% url 'register' %}">← Back to Registration</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const expiryTimestamp = {{ expiry_timestamp }};
+const resendBtn = document.getElementById('resend-btn');
+const countdownElement = document.getElementById('countdown');
+const resendTimerElement = document.getElementById('resend-timer');
+
+function updateCountdown() {
+    const now = Date.now();
+    const timeLeft = expiryTimestamp - now;
+
+    if (timeLeft <= 0) {
+        countdownElement.textContent = '00:00';
+        countdownElement.className = 'display-6 text-danger fw-bold';
+        resendBtn.disabled = false;
+        resendBtn.textContent = 'Resend OTP';
+        resendBtn.className = 'btn btn-outline-success w-100';
+        return;
+    }
+
+    const minutes = Math.floor(timeLeft / 60000);
+    const seconds = Math.floor((timeLeft % 60000) / 1000);
+    countdownElement.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    resendTimerElement.textContent = Math.floor(timeLeft / 1000);
+
+    setTimeout(updateCountdown, 1000);
+}
+
+function resendOTP() {
+    resendBtn.disabled = true;
+    resendBtn.innerHTML = 'Sending...';
+    fetch("{% url 'resend_otp' %}", {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) location.reload();
+        else alert(data.message);
+    })
+    .catch(() => alert("Error resending OTP."));
+}
+
+resendBtn.addEventListener('click', resendOTP);
+
+// Auto-submit OTP when 6 digits entered
+document.querySelector('input[name="otp"]').addEventListener('input', function(e){
+    if(e.target.value.length === 6){
+        document.getElementById('otp-form').submit();
+    }
+});
+
+document.addEventListener('DOMContentLoaded', updateCountdown);
+</script>
+{% endblock %}

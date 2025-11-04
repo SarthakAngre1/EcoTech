@@ -1,0 +1,1791 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home - EcoTech{% endblock %}
+
+{% block content %}
+<style>
+    
+
+
+
+
+/* 🌱 Explore Now Button */
+.btn-eco {
+    background: linear-gradient(135deg, #0b8457, #18b495); /* green eco shades */
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 40px;
+    font-size: 1.2rem;
+    box-shadow: 0 6px 20px rgba(0, 128, 96, 0.4);
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* cool shine effect */
+.btn-eco::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: skewX(-25deg);
+    transition: 0.5s;
+}
+
+.btn-eco:hover::before {
+    left: 100%;
+}
+
+.btn-eco:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 128, 96, 0.6);
+}
+
+.btn-eco:active {
+    transform: scale(0.97);
+}
+
+
+/* Impact Section */
+.impact-section {
+  background: rgba(255, 255, 255, 0.85);  /* matches product bg */
+  border-top: 2px solid #eaeaea;
+  border-bottom: 2px solid #eaeaea;
+}
+
+.impact-section h2 {
+  color: #222;
+}
+
+.impact-card {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease-in-out;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.impact-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-color: #28a745; /* green theme on hover */
+}
+
+.impact-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #28a745; /* theme green */
+}
+
+.impact-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #555;
+}
+
+
+/*product*/
+.product-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Image container */
+.product-img {
+  height: 220px;
+  overflow: hidden;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Zoom effect on hover */
+.product-card:hover .product-img img {
+  transform: scale(1.1);
+}
+
+/* Card Body */
+.product-body {
+  padding: 20px;
+  text-align: center;
+}
+
+.product-body h5 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: #2e7d32; /* eco green */
+}
+
+.product-body p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+
+
+/*projects impact*/
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.card-link:hover .project-card {
+  transform: scale(1.02);
+  transition: 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.project-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.project-body {
+  padding: 20px;
+}
+
+.project-body h5 {
+  margin-bottom: 10px;
+}
+
+.badge {
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+/* Map Section */
+.map-section {
+  padding: 60px 20px;
+  background: linear-gradient(to bottom, #e6fff7, #f4fff9);
+  text-align: center;
+}
+
+.map-section h2 {
+  font-size: 2.2rem;
+  color: #0f4d3f;
+  margin-bottom: 30px;
+}
+
+.map-container {
+  width: 90%;
+  max-width: 1000px;
+  height: 500px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #2eb67d;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+footer {
+  background-color: #004d40;
+  color: white;
+  padding: 2rem 1rem 0;
+  width: 100%;
+}
+
+.link {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.listfoot {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 120px;
+  padding: 0.5rem;
+}
+
+.column p {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.column p:hover {
+  color: #b2dfdb;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.navbar {
+  flex: 1;
+  min-width: 200px;
+}
+
+.all {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.download-app {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.download-app img {
+  height: 40px;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+ .social-icons {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+  }
+  
+  .social-icons a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: #004d40; /* Your brand color */
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+  }
+  
+  .social-svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+    transition: all 0.3s ease;
+  }
+  
+  /* Hover Effects */
+  .social-icons a:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* Individual Brand Colors on Hover */
+  .social-icons a:hover .social-svg {
+    transform: scale(1.2);
+  }
+  
+  .social-icons a:hover:nth-child(1) { background: #1877f2; } /* Facebook */
+  .social-icons a:hover:nth-child(2) { background: #1da1f2; } /* Twitter */
+  .social-icons a:hover:nth-child(3) { background: #e1306c; } /* Instagram */
+  .social-icons a:hover:nth-child(4) { background: #0077b5; } /* LinkedIn */
+  .social-icons a:hover:nth-child(5) { background: #ff0000; } /* YouTube */
+  
+  /* Special Instagram Gradient */
+  .social-icons a:nth-child(3) .social-svg {
+    fill: url(#insta-gradient);
+  }
+  
+  .social-icons a:nth-child(3):hover .social-svg {
+    fill: white;
+  }
+  
+  /* Pulse Animation */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .social-icons a:hover {
+    animation: pulse 0.5s ease;
+  }
+ 
+  /* Instagram specific styles */
+  .social-icons a.instagram {
+    background: #004d40; /* Dark green by default */
+  }
+  
+  .social-icons a.instagram svg {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .social-icons a.instagram:hover {
+    background: #E1306C; /* Instagram pink */
+    animation: insta-pulse 0.5s ease;
+  }
+@media (max-width: 768px) {
+  .listfoot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .foot {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .download-app {
+    order: 1;
+  }
+  
+  .navbar {
+    order: 2;
+  }
+  
+  .social-icons {
+    order: 3;
+  }
+}
+
+
+/*footer buttons*/
+
+  .listfoot {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  .listfoot .column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  
+.footer-link {
+  color: #f8f9fa;              /* white text */
+  text-decoration: none;       /* no underline */
+  font-weight: 500;            /* slightly bolder */
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff; /* pure white */
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 
+               0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+</style>
+<!-- Fullscreen Video Background -->
+<div class="video-background-container w-100 vh-100 position-relative overflow-hidden p-0 m-0">
+
+    <!-- Video 1 -->
+    <video id="video1" autoplay muted playsinline loop
+           class="position-absolute top-0 start-0 w-100 h-100"
+           style="object-fit: cover; transition: opacity 1s ease-in-out; opacity: 1; z-index: -2;">
+        <source src="{% static 'videos/video1.mp4' %}" type="video/mp4">
+    </video>
+
+    <!-- Video 2 -->
+    <video id="video2" autoplay muted playsinline loop
+           class="position-absolute top-0 start-0 w-100 h-100"
+           style="object-fit: cover; transition: opacity 1s ease-in-out; opacity: 0; z-index: -2;">
+    </video>
+
+    <!-- Dark overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100"
+         style="background: rgba(0,0,0,0.3); z-index: -1;"></div>
+
+    <!-- Centered Text (Always Fullscreen) -->
+    <div class="position-absolute top-50 start-50 translate-middle text-center text-white">
+        <h1 class="eco-title">Eco-Tech</h1>
+        <p class="lead fs-4">Innovating for a sustainable future with green technology.</p>
+        <a href="#product-section" class="btn btn-eco">Explore Now</a>
+
+    </div>
+</div>
+
+<script>
+    const videos = [
+        "{% static 'videos/video1.mp4' %}",
+        "{% static 'videos/video2.mp4' %}",
+        "{% static 'videos/video3.mp4' %}",
+        "{% static 'videos/video4.mp4' %}",
+        "{% static 'videos/video5.mp4' %}" 
+    ];
+
+    let currentVideo = 0;
+    let activeVideo = 1;
+
+    const video1 = document.getElementById("video1");
+    const video2 = document.getElementById("video2");
+
+    setInterval(() => {
+        currentVideo = (currentVideo + 1) % videos.length;
+
+        if (activeVideo === 1) {
+            video2.src = videos[currentVideo];
+            video2.play();
+            video1.style.opacity = 0;
+            video2.style.opacity = 1;
+            activeVideo = 2;
+        } else {
+            video1.src = videos[currentVideo];
+            video1.play();
+            video1.style.opacity = 1;
+            video2.style.opacity = 0;
+            activeVideo = 1;
+        }
+    }, 6000);
+</script>
+
+
+
+  
+<section class="impact-section py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-5">Our Impact</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="impact-card p-4 rounded">
+          <h2 class="impact-number">♻️ <span class="count">0</span>+</h2>
+          <p class="impact-text">kg Plastic Recycled</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="impact-card p-4 rounded">
+          <h2 class="impact-number">🌱 <span class="count">0</span>+</h2>
+          <p class="impact-text">Happy Customers</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="impact-card p-4 rounded">
+          <h2 class="impact-number">⚡ <span class="count">0</span>+</h2>
+          <p class="impact-text">Solar Projects Installed</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="impact-card p-4 rounded">
+          <h2 class="impact-number">🛍️ <span class="count">0</span>+</h2>
+          <p class="impact-text">Eco-Friendly Products</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Function to animate the numbers
+  function animateImpactNumbers() {
+    const targets = document.querySelectorAll('.count');
+    const finalValues = [5000, 1000, 150, 15];
+    const duration = 2000; // Animation duration in milliseconds
+    const frameRate = 30; // Frames per second
+    const frameDuration = 1000 / frameRate;
+    const totalFrames = Math.round(duration / frameDuration);
+    
+    targets.forEach((target, index) => {
+      let frame = 0;
+      const finalValue = finalValues[index];
+      const increment = finalValue / totalFrames;
+      let currentValue = 0;
+      
+      const counter = setInterval(() => {
+        frame++;
+        currentValue = Math.round(increment * frame);
+        
+        if (currentValue > finalValue) {
+          currentValue = finalValue;
+          clearInterval(counter);
+        }
+        
+        target.textContent = currentValue.toLocaleString();
+      }, frameDuration);
+    });
+  }
+
+  // Initialize the animation when the document is loaded
+  document.addEventListener('DOMContentLoaded', animateImpactNumbers);
+</script>
+
+<!-- Our Products Section -->
+<section id="product-section" class="products-section py-5" style="margin-top: 80px;">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5 display-5 eco-title">
+      <span class="title-word">🌿</span>
+      <span class="title-word">Our</span>
+      <span class="title-word">Sustainable</span>
+      <span class="title-word">Journey</span>
+    </h2>
+    
+    <div class="row justify-content-center">
+      <div class="col-lg-12">
+        <!-- Animated Process Canvas -->
+        <div class="process-canvas">
+          <!-- Floating Background Elements -->
+          <div class="floating-elements">
+            <div class="floating-leaf leaf-1">🍃</div>
+            <div class="floating-leaf leaf-2">🌱</div>
+            <div class="floating-leaf leaf-3">🍂</div>
+          </div>
+          
+          <!-- Animated Process Path -->
+          <div class="process-path">
+            <div class="path-line"></div>
+            <div class="glowing-dot"></div>
+          </div>
+          
+          <!-- 3D Process Steps -->
+          <div class="process-3d">
+            <div class="process-step-3d step-1 active" data-step="1">
+              <div class="step-3d-icon">♻️</div>
+              <div class="step-3d-glow"></div>
+              <div class="step-3d-label">Material Collection</div>
+            </div>
+            
+            <div class="process-step-3d step-2" data-step="2">
+              <div class="step-3d-icon">⚙️</div>
+              <div class="step-3d-glow"></div>
+              <div class="step-3d-label">Processing</div>
+            </div>
+            
+            <div class="process-step-3d step-3" data-step="3">
+              <div class="step-3d-icon">🏭</div>
+              <div class="step-3d-glow"></div>
+              <div class="step-3d-label">Manufacturing</div>
+            </div>
+            
+            <div class="process-step-3d step-4" data-step="4">
+              <div class="step-3d-icon">📦</div>
+              <div class="step-3d-glow"></div>
+              <div class="step-3d-label">Packaging</div>
+            </div>
+            
+            <div class="process-step-3d step-5" data-step="5">
+              <div class="step-3d-icon">🚚</div>
+              <div class="step-3d-glow"></div>
+              <div class="step-3d-label">Dispatch</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Content Section -->
+        <div class="content-section text-center mt-5">
+          <h3 class="fw-bold mb-3 eco-subtitle">
+            From Sustainable Materials to Your Doorstep
+          </h3>
+          <p class="mb-4 eco-text">Witness the transformation of raw materials into eco-friendly masterpieces through our sustainable manufacturing process.</p>
+          <a href="{% url 'product_list' %}" class="btn eco-btn">
+            <span class="btn-text">View Our Products</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Products Section Styling */
+.products-section {
+  background: linear-gradient(135deg, #0c2418 0%, #143823 50%, #1c4e2e 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.products-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(40, 167, 69, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(32, 201, 151, 0.08) 0%, transparent 50%);
+  animation: backgroundShift 15s ease-in-out infinite;
+}
+
+/* Title Animation */
+.eco-title {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  z-index: 2;
+}
+
+.title-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: titleReveal 0.6s ease-out forwards;
+}
+
+.title-word:nth-child(1) { animation-delay: 0.1s; }
+.title-word:nth-child(2) { animation-delay: 0.2s; }
+.title-word:nth-child(3) { animation-delay: 0.3s; }
+.title-word:nth-child(4) { animation-delay: 0.4s; }
+
+/* Process Canvas */
+.process-canvas {
+  position: relative;
+  height: 300px;
+  margin: 40px 0;
+  perspective: 1000px;
+}
+
+/* Floating Elements */
+.floating-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.floating-leaf {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.4;
+  filter: drop-shadow(0 0 8px rgba(40, 167, 69, 0.4));
+}
+
+.leaf-1 {
+  top: 15%;
+  left: 10%;
+  animation: floatLeaf 12s ease-in-out infinite;
+}
+
+.leaf-2 {
+  top: 65%;
+  left: 85%;
+  animation: floatLeaf 15s ease-in-out infinite 3s;
+}
+
+.leaf-3 {
+  top: 35%;
+  left: 90%;
+  animation: floatLeaf 18s ease-in-out infinite 6s;
+}
+
+/* Process Path */
+.process-path {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.path-line {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(40, 167, 69, 0.3) 20%, 
+    rgba(40, 167, 69, 0.5) 50%, 
+    rgba(40, 167, 69, 0.3) 80%, 
+    transparent 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.path-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.6), 
+    transparent);
+  animation: pathShine 4s ease-in-out infinite;
+}
+
+.glowing-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #28a745;
+  border-radius: 50%;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  box-shadow: 
+    0 0 15px #28a745,
+    0 0 30px rgba(40, 167, 69, 0.4);
+  animation: moveDot 12s ease-in-out infinite;
+}
+
+/* 3D Process Steps */
+.process-3d {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.process-step-3d {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.4;
+  transform: translateY(0) scale(0.9);
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.process-step-3d.active {
+  opacity: 1;
+  transform: translateY(-15px) scale(1.05);
+}
+
+.step-3d-icon {
+  font-size: 2.2rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(40, 167, 69, 0.4);
+  margin-bottom: 12px;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.process-step-3d.active .step-3d-icon {
+  border-color: #28a745;
+  box-shadow: 
+    0 0 25px rgba(40, 167, 69, 0.5),
+    inset 0 0 15px rgba(40, 167, 69, 0.15);
+  animation: iconPulse 3s ease-in-out infinite;
+}
+
+.step-3d-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(40, 167, 69, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.process-step-3d.active .step-3d-glow {
+  opacity: 1;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.step-3d-label {
+  font-size: 0.85rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px 12px;
+  border-radius: 15px;
+  backdrop-filter: blur(8px);
+  font-weight: 500;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: all 0.4s ease 0.1s;
+  min-width: 100px;
+}
+
+.process-step-3d.active .step-3d-label {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Content Styling */
+.content-section {
+  position: relative;
+  z-index: 2;
+}
+
+.eco-subtitle {
+  color: #ffffff;
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.eco-text {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+/* Fixed Button Styling */
+.eco-btn {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+
+.eco-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+  color: white;
+  text-decoration: none;
+}
+
+.eco-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Animations */
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatLeaf {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-15px) rotate(90deg);
+  }
+  66% {
+    transform: translateY(8px) rotate(180deg);
+  }
+}
+
+@keyframes backgroundShift {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes pathShine {
+  0%, 100% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+}
+
+@keyframes moveDot {
+  0%, 100% { left: 0; }
+  20% { left: 25%; }
+  40% { left: 45%; }
+  60% { left: 65%; }
+  80% { left: 85%; }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 25px rgba(40, 167, 69, 0.5);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(40, 167, 69, 0.6);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+/* Ripple Effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .process-canvas {
+    height: 250px;
+    margin: 30px 0;
+  }
+  
+  .step-3d-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+  
+  .process-step-3d.active {
+    transform: translateY(-10px) scale(1.03);
+  }
+  
+  .step-3d-label {
+    font-size: 0.75rem;
+    min-width: 80px;
+    padding: 4px 8px;
+  }
+  
+  .eco-subtitle {
+    font-size: 1.4rem;
+  }
+  
+  .eco-text {
+    font-size: 1rem;
+  }
+  
+  .eco-btn {
+    padding: 10px 30px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .process-3d {
+    justify-content: space-around;
+  }
+  
+  .process-step-3d {
+    transform: scale(0.8);
+  }
+  
+  .step-3d-label {
+    font-size: 0.7rem;
+    min-width: 70px;
+  }
+  
+  .floating-leaf {
+    font-size: 1rem;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const steps = document.querySelectorAll('.process-step-3d');
+  const dot = document.querySelector('.glowing-dot');
+  let currentStep = 0;
+  
+  // Function to update the active step
+  function updateStep() {
+    steps.forEach(step => step.classList.remove('active'));
+    
+    steps[currentStep].classList.add('active');
+    
+    // Move to next step
+    currentStep = (currentStep + 1) % steps.length;
+  }
+  
+  // Initialize first step
+  updateStep();
+  
+  // Change step every 3 seconds
+  setInterval(updateStep, 3000);
+  
+  // Add smooth click effect to button (without size change)
+  const button = document.querySelector('.eco-btn');
+  
+  button.addEventListener('click', function(e) {
+    // Create ripple effect without changing button size
+    const ripple = document.createElement('span');
+    const rect = this.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = e.clientX - rect.left - size/2;
+    const y = e.clientY - rect.top - size/2;
+    
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    ripple.classList.add('ripple');
+    
+    this.appendChild(ripple);
+    
+    setTimeout(() => {
+      ripple.remove();
+    }, 600);
+  });
+});
+</script>
+
+
+<!-- projects impact -->
+ <!-- Our Projects Section -->
+<section class="py-5" style="background: #f5f9f6;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4 text-success">🌍 Our Impact Projects</h2>
+    <p class="mb-5 text-muted">At Eco-Tech, we don’t just sell products—we create real change for a sustainable future.</p>
+
+    <div class="row g-4">
+      
+
+      
+<!-- Project Card 1: Solar Panels -->
+<div class="col-md-4">
+  <a href="{% url 'solar_panels' %}" class="card-link">
+    <div class="project-card shadow-lg">
+      <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=600&q=80" 
+           class="project-img" alt="Solar Panels">
+      <div class="project-body">
+        <h5 class="text-success">Solar Panel Installations</h5>
+        <p class="text-muted">We’ve powered communities with renewable solar energy to reduce carbon footprint.</p>
+        <span class="badge bg-success">150+ Panels Installed</span>
+      </div>
+    </div>
+  </a>
+</div>
+
+<!-- Project Card 2: Tree Plantation -->
+<div class="col-md-4">
+  <a href="{% url 'tree_plantation' %}" class="card-link">
+    <div class="project-card shadow-lg">
+      <img src="{% static 'images/tree.jpg' %}" 
+           class="project-img" alt="Tree Plantation">
+      <div class="project-body">
+        <h5 class="text-success">Tree Plantation Drives</h5>
+        <p class="text-muted">Greener tomorrow with thousands of trees planted across multiple locations.</p>
+        <span class="badge bg-success">15,000+ Trees Planted</span>
+      </div>
+    </div>
+  </a>
+</div>
+
+<!-- Project Card 3: Plastic Recycling -->
+<div class="col-md-4">
+  <a href="{% url 'plastic_recycling' %}" class="card-link">
+    <div class="project-card shadow-lg">
+      <img src="{% static 'images/plastic.jpg' %}" 
+           class="project-img" alt="Plastic Recycling">
+      <div class="project-body">
+        <h5 class="text-success">Plastic Recycling Programs</h5>
+        <p class="text-muted">Turning waste into resources, reducing landfill waste and promoting circular economy.</p>
+        <span class="badge bg-success">1200+ Kg Plastic Recycled</span>
+      </div>
+    </div>
+  </a>
+</div>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Add this at the top of your Django template, before the chatbot code -->
+<script>
+    // Set authentication status from Django context
+    window.userAuthenticated = {{ user.is_authenticated|yesno:"true,false" }};
+    console.log('Authentication status:', window.userAuthenticated);
+</script>
+<style>
+    /* Chatbot Specific Styles */
+    .ecotech-chatbot-icon {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        transition: transform 0.3s;
+    }
+    
+    .ecotech-chatbot-icon:hover {
+        transform: scale(1.1);
+    }
+    
+    .ecotech-chatbot-icon img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+    }
+    
+    .ecotech-notification-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #ff6d00;
+        color: white;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+        transition: opacity 0.3s;
+    }
+    
+    .ecotech-notification-badge.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+    
+    /* Chatbot Container (Initially Hidden) */
+    .ecotech-chatbot-container {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 350px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        z-index: 1000;
+        display: none;
+        transition: all 0.3s;
+        font-family: Arial, sans-serif;
+    }
+    
+    .ecotech-chatbot-container.active {
+        display: block;
+        animation: ecotech-fadeIn 0.3s;
+    }
+    
+    @keyframes ecotech-fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .ecotech-chatbot-header {
+        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+        color: white;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .ecotech-chatbot-header h3 {
+        margin: 0;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .ecotech-chatbot-header img {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+    }
+    
+    .ecotech-close-chatbot {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: 20px;
+    }
+    
+    .ecotech-chatbot-body {
+        padding: 15px;
+        height: 300px;
+        overflow-y: auto;
+        background: #f8f9fc;
+    }
+    
+    .ecotech-message {
+        margin-bottom: 15px;
+        display: flex;
+    }
+    
+    .ecotech-user-message {
+        justify-content: flex-end;
+    }
+    
+    .ecotech-bot-message {
+        justify-content: flex-start;
+    }
+    
+    .ecotech-message-content {
+        max-width: 80%;
+        padding: 10px 15px;
+        border-radius: 18px;
+        font-size: 14px;
+    }
+    
+    .ecotech-user-message .ecotech-message-content {
+        background: #2e7d32;
+        color: white;
+        border-bottom-right-radius: 5px;
+    }
+    
+    .ecotech-bot-message .ecotech-message-content {
+        background: white;
+        color: #333;
+        border: 1px solid #e3e6f0;
+        border-bottom-left-radius: 5px;
+    }
+    
+    .ecotech-chatbot-input {
+        display: flex;
+        padding: 15px;
+        background: white;
+        border-top: 1px solid #e3e6f0;
+    }
+    
+    .ecotech-chatbot-input input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid #e3e6f0;
+        border-radius: 20px;
+        outline: none;
+        font-size: 14px;
+    }
+    
+    .ecotech-chatbot-input button {
+        margin-left: 10px;
+        background: #2e7d32;
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    
+    .ecotech-chatbot-input button:hover {
+        background: #1b5e20;
+    }
+    
+    .ecotech-suggested-questions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    
+    .ecotech-suggested-question {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #c8e6c9;
+        border-radius: 15px;
+        padding: 6px 12px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .ecotech-suggested-question:hover {
+        background: #2e7d32;
+        color: white;
+    }
+    
+    .ecotech-typing-indicator {
+        display: flex;
+        padding: 10px;
+    }
+    
+    .ecotech-typing-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #81c784;
+        border-radius: 50%;
+        margin: 0 3px;
+        animation: ecotech-typing-animation 1.4s infinite ease-in-out;
+    }
+    
+    .ecotech-typing-dot:nth-child(1) { animation-delay: 0s; }
+    .ecotech-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .ecotech-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    
+    @keyframes ecotech-typing-animation {
+        0%, 60%, 100% { transform: translateY(0); }
+        30% { transform: translateY(-5px); }
+    }
+    
+    .ecotech-quick-links {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    .ecotech-quick-link {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #c8e6c9;
+        border-radius: 12px;
+        padding: 4px 10px;
+        font-size: 11px;
+        text-decoration: none;
+        display: inline-block;
+        margin: 2px;
+        transition: all 0.3s;
+    }
+    
+    .ecotech-quick-link:hover {
+        background: #2e7d32;
+        color: white;
+    }
+</style>
+
+<!-- Floating Chatbot Icon (initially hidden) -->
+<div class="ecotech-chatbot-icon" id="ecotech-chatbot-icon" style="display: none;">
+    <!-- Eco-friendly chatbot logo with leaf and message bubble -->
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="16" fill="#2E7D32"/>
+        <path d="M22 12C22 9.79 20.21 8 18 8H14C11.79 8 10 9.79 10 12V20C10 22.21 11.79 24 14 24H18C20.21 24 22 22.21 22 20V12Z" fill="white"/>
+        <ellipse cx="15" cy="15" rx="2" ry="2" fill="#2E7D32"/>
+        <ellipse cx="20" cy="15" rx="2" ry="2" fill="#2E7D32"/>
+        <path d="M12 18C12.5523 18 13 17.5523 13 17C13 16.4477 12.5523 16 12 16C11.4477 16 11 16.4477 11 17C11 17.5523 11.4477 18 12 18Z" fill="#2E7D32"/>
+        <path d="M20 18C20.5523 18 21 17.5523 21 17C21 16.4477 20.5523 16 20 16C19.4477 16 19 16.4477 19 17C19 17.5523 19.4477 18 20 18Z" fill="#2E7D32"/>
+        <path d="M16 21C16.5523 21 17 20.5523 17 20C17 19.4477 16.5523 19 16 19C15.4477 19 15 19.4477 15 20C15 20.5523 15.4477 21 16 21Z" fill="#2E7D32"/>
+        <path d="M8 14C8 13.4477 7.55228 13 7 13C6.44772 13 6 13.4477 6 14C6 16.2091 7.79086 18 10 18C10.5523 18 11 17.5523 11 17C11 16.4477 10.5523 16 10 16C8.89543 16 8 15.1046 8 14Z" fill="#4CAF50"/>
+        <path d="M26 14C26 13.4477 25.5523 13 25 13C24.4477 13 24 13.4477 24 14C24 15.1046 23.1046 16 22 16C21.4477 16 21 16.4477 21 17C21 17.5523 21.4477 18 22 18C24.2091 18 26 16.2091 26 14Z" fill="#4CAF50"/>
+    </svg>
+    <div class="ecotech-notification-badge" id="ecotech-notification-badge">1</div>
+</div>
+
+<!-- Chatbot Container (Initially Hidden) -->
+<div class="ecotech-chatbot-container" id="ecotech-chatbot-container">
+    <div class="ecotech-chatbot-header">
+        <h3>
+            <!-- Header logo - matching the icon -->
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="white"/>
+                <path d="M22 12C22 9.79 20.21 8 18 8H14C11.79 8 10 9.79 10 12V20C10 22.21 11.79 24 14 24H18C20.21 24 22 22.21 22 20V12Z" fill="#2E7D32"/>
+                <ellipse cx="15" cy="15" rx="2" ry="2" fill="white"/>
+                <ellipse cx="20" cy="15" rx="2" ry="2" fill="white"/>
+                <path d="M12 18C12.5523 18 13 17.5523 13 17C13 16.4477 12.5523 16 12 16C11.4477 16 11 16.4477 11 17C11 17.5523 11.4477 18 12 18Z" fill="white"/>
+                <path d="M20 18C20.5523 18 21 17.5523 21 17C21 16.4477 20.5523 16 20 16C19.4477 16 19 16.4477 19 17C19 17.5523 19.4477 18 20 18Z" fill="white"/>
+                <path d="M16 21C16.5523 21 17 20.5523 17 20C17 19.4477 16.5523 19 16 19C15.4477 19 15 19.4477 15 20C15 20.5523 15.4477 21 16 21Z" fill="white"/>
+            </svg>
+            Ecotech Assistant
+        </h3>
+        <button class="ecotech-close-chatbot" id="ecotech-close-chatbot"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ecotech-chatbot-body" id="ecotech-chatbot-body">
+        <div class="ecotech-message ecotech-bot-message">
+            <div class="ecotech-message-content">
+                <p>Hello! I'm Ecotech Assistant. How can I help you with sustainable technology today?</p>
+                <div class="ecotech-suggested-questions">
+                    <button class="ecotech-suggested-question" onclick="ecotechSendSuggestedQuestion('View my orders')">My Orders</button>
+                    <button class="ecotech-suggested-question" onclick="ecotechSendSuggestedQuestion('Check my wishlist')">Wishlist</button>
+                    <button class="ecotech-suggested-question" onclick="ecotechSendSuggestedQuestion('Contact support')">Support</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ecotech-chatbot-input">
+        <input type="text" id="ecotech-user-input" placeholder="Type your message here..." onkeypress="ecotechHandleKeyPress(event)">
+        <button onclick="ecotechSendMessage()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<script>
+    // Check if user is logged in - using Django's authentication status
+    function isUserLoggedIn() {
+        // Check if the global variable was set by Django template
+        return typeof window.userAuthenticated !== 'undefined' && window.userAuthenticated === true;
+    }
+
+    // DOM Elements
+    const ecotechChatbotIcon = document.getElementById('ecotech-chatbot-icon');
+    const ecotechChatbotContainer = document.getElementById('ecotech-chatbot-container');
+    const ecotechCloseChatbot = document.getElementById('ecotech-close-chatbot');
+    const ecotechNotificationBadge = document.getElementById('ecotech-notification-badge');
+    
+    // Initialize chatbot based on login status
+    function initializeChatbot() {
+        console.log('Checking login status...', isUserLoggedIn());
+        if (isUserLoggedIn()) {
+            // Show chatbot icon if user is logged in
+            ecotechChatbotIcon.style.display = 'flex';
+            console.log('User is logged in, showing chatbot icon');
+            
+            // Set up event listeners
+            ecotechChatbotIcon.addEventListener('click', toggleChatbot);
+            ecotechCloseChatbot.addEventListener('click', closeChatbot);
+            
+            // Close chatbot when clicking outside
+            document.addEventListener('click', closeChatbotOnClickOutside);
+        } else {
+            // Hide chatbot icon if user is not logged in
+            ecotechChatbotIcon.style.display = 'none';
+            console.log('User is not logged in, hiding chatbot icon');
+        }
+    }
+    
+    // Toggle chatbot visibility
+    function toggleChatbot() {
+        ecotechChatbotContainer.classList.toggle('active');
+        
+        // Hide notification badge when chatbot is opened
+        if (ecotechChatbotContainer.classList.contains('active')) {
+            ecotechNotificationBadge.classList.add('hidden');
+        }
+    }
+    
+    function closeChatbot() {
+        ecotechChatbotContainer.classList.remove('active');
+    }
+    
+    // Close chatbot when clicking outside
+    function closeChatbotOnClickOutside(e) {
+        if (ecotechChatbotContainer.classList.contains('active') && 
+            !ecotechChatbotContainer.contains(e.target) && 
+            !ecotechChatbotIcon.contains(e.target)) {
+            closeChatbot();
+        }
+    }
+
+    // Function to handle sending message
+    function ecotechSendMessage() {
+        const userInput = document.getElementById('ecotech-user-input');
+        const message = userInput.value.trim();
+        
+        if (message === '') return;
+        
+        // Add user message to chat
+        ecotechAddMessage(message, 'user');
+        
+        // Clear input
+        userInput.value = '';
+        
+        // Process message and generate response
+        ecotechProcessMessage(message);
+    }
+
+    // Function to handle suggested questions
+    function ecotechSendSuggestedQuestion(question) {
+        document.getElementById('ecotech-user-input').value = question;
+        ecotechSendMessage();
+    }
+
+    // Function to handle Enter key press
+    function ecotechHandleKeyPress(event) {
+        if (event.keyCode === 13 || event.which === 13) {
+            ecotechSendMessage();
+        }
+    }
+
+    // Function to add message to chat
+    function ecotechAddMessage(message, sender) {
+        const chatbotBody = document.getElementById('ecotech-chatbot-body');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `ecotech-message ecotech-${sender}-message`;
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'ecotech-message-content';
+        
+        contentDiv.innerHTML = `<p>${message}</p>`;
+        messageDiv.appendChild(contentDiv);
+        
+        chatbotBody.appendChild(messageDiv);
+        
+        // Scroll to bottom
+        chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    // Function to show typing indicator
+    function ecotechShowTypingIndicator() {
+        const chatbotBody = document.getElementById('ecotech-chatbot-body');
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'ecotech-message ecotech-bot-message';
+        typingDiv.id = 'ecotech-typing-indicator';
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'ecotech-message-content ecotech-typing-indicator';
+        
+        contentDiv.innerHTML = `
+            <div class="ecotech-typing-dot"></div>
+            <div class="ecotech-typing-dot"></div>
+            <div class="ecotech-typing-dot"></div>
+        `;
+        
+        typingDiv.appendChild(contentDiv);
+        chatbotBody.appendChild(typingDiv);
+        chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    // Function to hide typing indicator
+    function ecotechHideTypingIndicator() {
+        const typingIndicator = document.getElementById('ecotech-typing-indicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
+        }
+    }
+
+    // Function to process message and generate response
+    function ecotechProcessMessage(message) {
+        ecotechShowTypingIndicator();
+        
+        // Simulate API call delay
+        setTimeout(() => {
+            ecotechHideTypingIndicator();
+            let response = '';
+            let quickLinks = '';
+            
+            // Convert message to lowercase for easier matching
+            const lowerMessage = message.toLowerCase();
+            
+            // Ecotech-specific responses with quick links
+            if (lowerMessage.includes('order') || lowerMessage.includes('purchase')) {
+                response = `Here are your recent orders. You can view order details and manage your purchases.`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/orders/" class="ecotech-quick-link">View All Orders</a>
+                </div>`;
+            } else if (lowerMessage.includes('wishlist') || lowerMessage.includes('save') || lowerMessage.includes('favorite')) {
+                response = `You have 5 items in your wishlist. Would you like to view them?`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/wishlist/" class="ecotech-quick-link">View Wishlist</a>
+                    <a href="/product/" class="ecotech-quick-link">Continue Shopping</a>
+                </div>`;
+            } else if (lowerMessage.includes('contact') || lowerMessage.includes('support') || lowerMessage.includes('help')) {
+                response = `Our support team is available to help you. Here are different ways to contact us:`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/contact/" class="ecotech-quick-link">Contact Form</a>
+                    <a href="tel:+918779798908" class="ecotech-quick-link">Call: +91 8779798908</a>
+                    <a href="mailto:sarthakangre83@ecotech.com" class="ecotech-quick-link">Email Support</a>
+                </div>`;
+            } else if (lowerMessage.includes('product') || lowerMessage.includes('item') || lowerMessage.includes('catalog')) {
+                response = `We offer a wide range of eco-friendly products. Here are some popular categories:`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/products/solar/" class="ecotech-quick-link">Solar Products</a>
+                    <a href="/products/energy-saving/" class="ecotech-quick-link">Energy Saving</a>
+                    <a href="/products/recycled/" class="ecotech-quick-link">Recycled Products</a>
+                    <a href="/products/organic/" class="ecotech-quick-link">Organic Items</a>
+                </div>`;
+            } else if (lowerMessage.includes('account') || lowerMessage.includes('profile') || lowerMessage.includes('setting')) {
+                response = `You can manage your account settings, update personal information, and change preferences from your account dashboard.`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/account/profile/" class="ecotech-quick-link">Profile Settings</a>
+                    <a href="/account/addresses/" class="ecotech-quick-link">Address Book</a>
+                    <a href="/account/payment-methods/" class="ecotech-quick-link">Payment Methods</a>
+                    <a href="/account/notifications/" class="ecotech-quick-link">Notification Settings</a>
+                </div>`;
+            } else if (lowerMessage.includes('shipping') || lowerMessage.includes('delivery') || lowerMessage.includes('track')) {
+                response = `We offer various shipping options. Standard delivery takes 3-5 business days. Express shipping is available for an additional fee.`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/shipping-info/" class="ecotech-quick-link">Shipping Information</a>
+                    <a href="/track-order/" class="ecotech-quick-link">Track Your Order</a>
+                    <a href="/delivery-areas/" class="ecotech-quick-link">Delivery Areas</a>
+                </div>`;
+            } else if (lowerMessage.includes('return') || lowerMessage.includes('refund') || lowerMessage.includes('exchange')) {
+                response = `We have a 30-day return policy for most items. Items must be in original condition with tags attached.`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/return-policy/" class="ecotech-quick-link">Return Policy</a>
+                    <a href="/start-return/" class="ecotech-quick-link">Start a Return</a>
+                    <a href="/refund-status/" class="ecotech-quick-link">Check Refund Status</a>
+                </div>`;
+            } else if (lowerMessage.includes('renewable') || lowerMessage.includes('solar') || lowerMessage.includes('wind') || lowerMessage.includes('eco')) {
+                response = `We specialize in renewable energy solutions including solar panels, wind turbines, and energy storage systems. Our products are designed for both residential and commercial use.`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/renewable-energy/" class="ecotech-quick-link">Renewable Energy Solutions</a>
+                    <a href="/solar-products/" class="ecotech-quick-link">Solar Products</a>
+                    <a href="/wind-energy/" class="ecotech-quick-link">Wind Energy Solutions</a>
+                </div>`;
+            } else {
+                response = `I'm here to help with information about our sustainable technology products and services. You can ask me about orders, products, shipping, returns, or account settings.`;
+                quickLinks = `<div class="ecotech-quick-links">
+                    <a href="/products/" class="ecotech-quick-link">Browse Products</a>
+                    <a href="/account/orders/" class="ecotech-quick-link">View Orders</a>
+                    <a href="/contact/" class="ecotech-quick-link">Contact Support</a>
+                </div>`;
+            }
+            
+            ecotechAddMessage(response + quickLinks, 'bot');
+        }, 1000);
+    }
+
+    // Initialize the chatbot when the page loads
+    document.addEventListener('DOMContentLoaded', initializeChatbot);
+</script>
+<!-- Footer -->
+<footer>
+    <h3 class="link">Useful Links:</h3>
+ <div class="listfoot">
+  <div class="column"> 
+    <a href="{% url 'about' %}" class="footer-link">About</a> 
+    <a href="{% url 'contact' %}" class="footer-link">Contact</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'privacy' %}" class="footer-link">Privacy</a> 
+    <a href="{% url 'careers' %}" class="footer-link">Careers</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'partner' %}" class="footer-link">Partner</a> 
+    <a href="{% url 'franchise' %}" class="footer-link">Franchise</a>
+  </div>
+</div>
+
+
+    <div class="foot">
+      <div class="all">
+        <p class="all">© 2025 EcoTech. All Rights Reserved.</p>
+      </div>
+      <div class="download-app">
+       <a href="https://apps.apple.com/app/idYOUR_APP_ID">
+  <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+</a>
+
+        <a href="https://play.google.com/">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/512px-Google_Play_Store_badge_EN.svg.png" alt="Google Play">
+        </a>
+      </div>
+  <div class="social-icons">
+  <a href="https://facebook.com" aria-label="Facebook">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.05-.5 7-4.76 7-9.95z"/>
+    </svg>
+  </a>
+  
+  <a href="https://twitter.com" aria-label="Twitter">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+    </svg>
+  </a>
+  
+
+<div class="social-icons">
+  <!-- Other social icons -->
+  <a href="https://instagram.com" aria-label="Instagram" class="instagram">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="white"/>
+    </svg>
+  </a>
+  <!-- Other social icons -->
+</div>
+  
+  <a href="https://linkedin.com" aria-label="LinkedIn">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+    </svg>
+  </a>
+  
+  <a href="https://youtube.com" aria-label="YouTube">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/>
+    </svg>
+  </a>
+</div>
+
+    </div>
+  </footer>              
+{% endblock %}
+

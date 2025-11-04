@@ -1,0 +1,965 @@
+{% load static %} 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Eco-Tech{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Global Custom Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1b5e20;">
+    <div class="container">
+        <!-- Left: Brand -->
+        <a class="navbar-brand fw-bold text-light" href="{% url 'home' %}">Eco-Tech</a>
+
+        <!-- Mobile toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Right side -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="{% url 'product_list' %}">Products</a>
+                </li>
+
+                {% if request.user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="{% url 'view_cart' %}">Cart</a>
+                </li>
+                {% endif %}
+
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="{% url 'about' %}">About Us</a>
+                </li>
+
+                <!-- Search form -->
+                <li class="nav-item ms-lg-3">
+                    <form class="d-flex" method="get" action="{% url 'product_list' %}">
+                        <input class="form-control me-2" type="search" name="q"
+                               placeholder="Search products" aria-label="Search"
+                               value="{{ request.GET.q }}">
+                        <button class="btn btn-outline-light" type="submit">Search</button>
+                    </form>
+                </li>
+
+                {% if request.user.is_authenticated %}
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link text-light" href="#">Hi, {{ request.user.username }}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" href="{% url 'logout' %}">Logout</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link text-light" href="{% url 'login' %}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" href="{% url 'register' %}">Register</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Flash Messages -->
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+<section class="elementor-section elementor-top-section elementor-element elementor-element-4e5a36e elementor-section-height-min-height elementor-section-full_width elementor-section-items-top animated-fast elementor-section-height-default animated fadeInDown" data-id="4e5a36e" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;video&quot;,&quot;background_video_link&quot;:&quot;http:\/\/www.ecotechrecycle.co.in\/wp-content\/uploads\/2024\/11\/EcoTech-Logo-Video.mp4&quot;,&quot;background_play_on_mobile&quot;:&quot;yes&quot;,&quot;animation&quot;:&quot;fadeInDown&quot;}">
+								<div class="elementor-background-video-container">
+													<video class="elementor-background-video-hosted elementor-html5-video" autoplay="" muted="" playsinline="" loop="" src="http://www.ecotechrecycle.co.in/wp-content/uploads/2024/11/EcoTech-Logo-Video.mp4" style="width: 942.222px; height: 530px;"></video>
+											</div>
+								<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-7b28fe7" data-id="7b28fe7" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0fc9807 elementor-widget elementor-widget-heading" data-id="0fc9807" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">We use Plastic Waste as a Resource</h2>		</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- products list -->
+         {% extends "base.html" %}
+
+{% block title %}Products | QRCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-center">Our Products</h2>
+    
+    {% if products %}
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+        {% for product in products %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted">₹{{ product.price }}</p>
+                    <p class="card-text">{{ product.description|truncatechars:80 }}</p>
+                    <div class="mt-auto">
+                        <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-primary w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-muted">No products available right now. Please check back later.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+
+
+<!-- list products -->
+ 
+    <!-- Products grid -->
+    <div id="products-container" class="row g-4">
+      {% for product in products %}
+      <div class="col-12 col-sm-6 col-lg-4 product-card"
+           data-name="{{ product.name|lower }}"
+           data-price="{{ product.price|floatformat:2 }}"
+           data-category="{{ product.category.id }}"
+           data-desc="{{ product.description|default_if_none:''|lower }}">
+        <div class="card h-100 border-0 shadow-sm eco-product-card position-relative overflow-hidden">
+          
+          <!-- Product image with hover effect -->
+          <div class="eco-product-image-container position-relative" 
+               data-product-id="{{ product.id }}"
+               data-images='[
+                 {% for image in product.images.all %}
+                 "{{ image.image.url }}"{% if not forloop.last %},{% endif %}
+                 {% endfor %}
+               ]'>
+            {% if product.images.all %}
+              <!-- Main product image - use the first image as primary -->
+              {% with product.images.all|first as primary_image %}
+              <img src="{{ primary_image.image.url }}" class="card-img-top main-product-image" 
+                   alt="{{ product.name }}" data-product-id="{{ product.id }}"
+                   style="height: 220px; object-fit: cover;">
+              {% endwith %}
+              
+              <!-- Image count badge -->
+              {% if product.images.all|length > 1 %}
+              <span class="position-absolute top-0 end-0 m-2 badge bg-dark bg-opacity-75">
+                {{ product.images.all|length }} <i class="bi bi-images ms-1"></i>
+              </span>
+              {% endif %}
+            {% else %}
+            <div class="eco-no-image d-flex flex-column align-items-center justify-content-center bg-light" 
+                 style="height: 220px;">
+              <i class="bi bi-image text-muted fs-1"></i>
+              <span class="text-muted small mt-2">No image available</span>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title mb-1 text-eco-dark">{{ product.name }}</h5>
+              <span class="badge bg-eco-light text-eco-dark">Eco</span>
+            </div>
+            <p class="mb-2 text-eco-primary fw-bold">₹{{ product.price }}</p>
+            <p class="card-text text-muted small">{{ product.description|default_if_none:""|truncatechars:100 }}</p>
+            <div class="mt-auto d-grid gap-2">
+              <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-eco">View Details</a>
+
+              {% if request.user.is_staff %}
+              <div class="d-flex gap-2">
+                <a href="{% url 'edit_product' product.id %}" class="btn btn-eco-warning flex-fill">
+                  <i class="bi bi-pencil me-1"></i> Edit
+                </a>
+                <a href="{% url 'delete_product' product.id %}" class="btn btn-eco-danger flex-fill">
+                  <i class="bi bi-trash me-1"></i> Delete
+                </a>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% empty %}
+      <div class="col-12">
+        <div class="eco-empty-state text-center py-5">
+          <i class="bi bi-inbox display-4 text-muted"></i>
+          <h3 class="h5 mt-3 text-muted">No products yet</h3>
+          <p class="text-muted">Be the first to add a product to our eco-friendly collection</p>
+          <a href="{% url 'product_add' %}" class="btn btn-eco-primary mt-2">
+            <i class="bi bi-plus-circle me-1"></i> Add Product
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<!-- Global Gallery Modal -->
+<div id="global-gallery-modal" class="global-gallery-modal">
+  <div class="global-gallery-content">
+    <span class="global-gallery-close">&times;</span>
+    
+    <div class="global-gallery-main">
+      <div class="gallery-image-container">
+        <img id="gallery-main-image" src="" alt="Product image" class="gallery-main-img">
+      </div>
+      
+      <button class="gallery-nav gallery-prev">
+        <i class="bi bi-chevron-left">&lt;</i>
+      </button>
+      <button class="gallery-nav gallery-next">
+        <i class="bi bi-chevron-right">&gt;</i>
+      </button>
+    </div>
+    
+    <div class="global-gallery-thumbnails">
+      <!-- Thumbnails will be dynamically inserted here -->
+    </div>
+  </div>
+</div>
+<style>
+    
+/* Optional: smooth hover for card */
+.eco-filter-card {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Expanded carousel modal */
+.expanded-carousel-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.95);
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.expanded-carousel-content {
+  position: relative;
+  max-width: 80%;
+  max-height: 80%;
+  background: transparent;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.expanded-carousel-content .carousel {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.expanded-carousel-close {
+  position: absolute;
+  top: -35px;
+  right: -5px;
+  color: #333;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10000;
+  background: rgba(255,255,255,0.8);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.expanded-carousel-close:hover {
+  background: rgba(255,255,255,1);
+}
+
+.carousel-control-prev, .carousel-control-next {
+  width: 50px;
+  height: 50px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.8;
+}
+
+.carousel-control-prev {
+  left: 15px;
+}
+
+.carousel-control-next {
+  right: 15px;
+}
+
+.carousel-control-prev:hover, .carousel-control-next:hover {
+  opacity: 1;
+}
+
+.carousel-control-prev-icon, .carousel-control-next-icon {
+  filter: invert(1);
+}
+
+.carousel-image {
+  height: 400px;
+  object-fit: contain;
+}
+
+/* Hover effect for product images */
+.eco-product-image-container {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.main-product-image {
+  transition: all 0.3s ease;
+  height: 200px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.main-product-image:hover {
+  opacity: 0.9;
+}
+/* Enhanced card styles */
+.eco-product-card {
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.eco-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+
+.eco-product-image-container {
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.main-product-image {
+  transition: transform 0.5s ease;
+}
+
+.eco-product-card:hover .main-product-image {
+  transform: scale(1.05);
+}
+
+.eco-no-image {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Global Gallery Modal Styles - UPDATED */
+.global-gallery-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.global-gallery-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.global-gallery-content {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.global-gallery-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+
+.global-gallery-close:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+/* FIXED CONTAINER DIMENSIONS */
+.global-gallery-main {
+  position: relative;
+  width: 500px; /* Fixed width */
+  height: 500px; /* Fixed height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+  background: transparent; /* Changed to fully transparent */
+  border-radius: 8px;
+}
+
+/* Optional: Add a subtle border or shadow to define the container */
+.global-gallery-main {
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Very subtle white border */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+}
+
+/* Or if you want a glassmorphism effect */
+.global-gallery-main.glass-effect {
+  background: rgba(255, 255, 255, 0.05); /* Very light transparent white */
+  backdrop-filter: blur(10px); /* Blur effect behind the element */
+  -webkit-backdrop-filter: blur(10px); /* For Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* For a completely invisible container but with visible content */
+.global-gallery-main.invisible-container {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* If you want just the background pattern without color */
+.global-gallery-main.pattern-only {
+  background: transparent;
+}
+
+.global-gallery-main.pattern-only::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0; 
+  border-radius: 8px;
+  z-index: -1;
+  opacity: 0.3; /* Make the pattern more subtle */
+}
+/* Container that will maintain fixed dimensions */
+.gallery-image-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Image styling that maintains aspect ratio while fitting in fixed container */
+.gallery-main-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+/* Base arrow buttons */
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    line-height: 1;   /* prevents text baseline offset */
+    padding: 0;       /* removes extra space */
+}
+
+
+/* Hover effect */
+.gallery-nav:hover {
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Active (click) effect */
+.gallery-nav:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* Positioning */
+.gallery-prev {
+    left: 12px;
+}
+
+.gallery-next {
+    right: 12px;
+}
+
+
+
+.global-gallery-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  overflow-x: auto;
+  max-width: 800px; /* Match main container width */
+  margin: 0 auto;
+}
+
+.gallery-thumbnail {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.gallery-thumbnail:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.gallery-thumbnail.active {
+  opacity: 1;
+  border-color: #4CAF50;
+}
+
+/* Badge styles */
+.badge.bg-eco-light {
+  background-color: rgba(76, 175, 80, 0.15) !important;
+  color: #2e7d32 !important;
+}
+
+/* Button styles */
+.btn-eco-primary {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+  color: white;
+}
+
+.btn-eco-primary:hover {
+  background-color: #3d8b40;
+  border-color: #3d8b40;
+  color: white;
+}
+
+.btn-outline-eco {
+  color: #4CAF50;
+  border-color: #4CAF50;
+}
+
+.btn-outline-eco:hover {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.btn-eco-warning {
+  background-color: #ff9800;
+  border-color: #ff9800;
+  color: white;
+}
+
+.btn-eco-warning:hover {
+  background-color: #e68900;
+  border-color: #e68900;
+  color: white;
+}
+
+.btn-eco-danger {
+  background-color: #f44336;
+  border-color: #f44336;
+  color: white;
+}
+
+.btn-eco-danger:hover {
+  background-color: #d32f2f;
+  border-color: #d32f2f;
+  color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+  .global-gallery-main {
+    width: 90vw;
+    height: 50vh;
+  }
+  
+  .gallery-prev {
+    left: 20px;
+  }
+  
+  .gallery-next {
+    right: 20px;
+  }
+  .global-gallery-thumbnails {
+    max-width: 90vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .global-gallery-main {
+    width: 95vw;
+    height: 40vh;
+  }
+  
+  .gallery-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  
+  .gallery-thumbnail {
+    width: 60px;
+    height: 45px;
+  }
+}
+
+/* Loading animation for images */
+.gallery-main-img.loading {
+  opacity: 0.5;
+}
+
+.gallery-main-img.loaded {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Add a subtle background pattern to make container visible */
+.gallery-image-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%), 
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  border-radius: 8px;
+  z-index: -1;
+}
+</style>
+
+<script>
+    
+  // Global Gallery functionality
+  const galleryModal = document.getElementById('global-gallery-modal');
+  const galleryClose = document.querySelector('.global-gallery-close');
+  const galleryMainImg = document.getElementById('gallery-main-image');
+  const galleryPrev = document.querySelector('.gallery-prev');
+  const galleryNext = document.querySelector('.gallery-next');
+  const galleryThumbnails = document.querySelector('.global-gallery-thumbnails');
+  
+  let currentProductImages = [];
+  let currentImageIndex = 0;
+  let hoverTimers = {};
+
+  // Function to show gallery
+  function showGallery(images, startIndex = 0) {
+    currentProductImages = images;
+    currentImageIndex = startIndex;
+    
+    // Show loading state
+    galleryMainImg.classList.add('loading');
+    
+    // Preload image before showing
+    const preloadImage = new Image();
+    preloadImage.src = images[startIndex];
+    preloadImage.onload = function() {
+      galleryMainImg.src = images[startIndex];
+      galleryMainImg.classList.remove('loading');
+      galleryMainImg.classList.add('loaded');
+      
+      // Create thumbnails
+      createThumbnails(images, startIndex);
+      
+      // Show gallery
+      galleryModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+  }
+
+  // Function to create thumbnails
+  function createThumbnails(images, activeIndex) {
+    galleryThumbnails.innerHTML = '';
+    images.forEach((image, index) => {
+      const thumb = document.createElement('img');
+      thumb.src = image;
+      thumb.className = `gallery-thumbnail ${index === activeIndex ? 'active' : ''}`;
+      thumb.addEventListener('click', () => {
+        showImage(index);
+      });
+      
+      // Ensure thumbnails maintain consistent size
+      thumb.style.objectFit = 'cover';
+      thumb.style.width = '80px';
+      thumb.style.height = '60px';
+      
+      galleryThumbnails.appendChild(thumb);
+    });
+  }
+
+  // Function to hide gallery
+  function hideGallery() {
+    galleryModal.classList.remove('active');
+    document.body.style.overflow = '';
+    currentProductImages = [];
+  }
+
+  // Function to show specific image
+  function showImage(index) {
+    currentImageIndex = index;
+    
+    // Show loading state
+    galleryMainImg.classList.add('loading');
+    
+    // Preload image before showing
+    const preloadImage = new Image();
+    preloadImage.src = currentProductImages[index];
+    preloadImage.onload = function() {
+      galleryMainImg.src = currentProductImages[index];
+      galleryMainImg.classList.remove('loading');
+      galleryMainImg.classList.add('loaded');
+      
+      // Update active thumbnail
+      document.querySelectorAll('.gallery-thumbnail').forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === index);
+      });
+    };
+  }
+
+  // Navigation functions
+  function showNextImage() {
+    const nextIndex = (currentImageIndex + 1) % currentProductImages.length;
+    showImage(nextIndex);
+  }
+
+  function showPrevImage() {
+    const prevIndex = (currentImageIndex - 1 + currentProductImages.length) % currentProductImages.length;
+    showImage(prevIndex);
+  }
+
+  // Event listeners for gallery controls
+  galleryClose.addEventListener('click', hideGallery);
+  galleryPrev.addEventListener('click', showPrevImage);
+  galleryNext.addEventListener('click', showNextImage);
+
+  // Also close when clicking outside gallery content
+  galleryModal.addEventListener('click', (e) => {
+    if (e.target === galleryModal) {
+      hideGallery();
+    }
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (galleryModal.classList.contains('active')) {
+      if (e.key === 'Escape') {
+        hideGallery();
+      } else if (e.key === 'ArrowRight') {
+        showNextImage();
+      } else if (e.key === 'ArrowLeft') {
+        showPrevImage();
+      }
+    }
+  });
+
+  // Set up hover functionality for product images
+  const imageContainers = document.querySelectorAll('.eco-product-image-container');
+  
+  imageContainers.forEach(container => {
+    const productId = container.dataset.productId;
+    const images = JSON.parse(container.dataset.images || '[]');
+    
+    // Only set up hover if there are multiple images
+    if (images.length > 1) {
+      let hoverTimer;
+      
+      container.addEventListener('mouseenter', () => {
+        hoverTimer = setTimeout(() => {
+          showGallery(images, 0);
+        }, 2000);
+      });
+      
+      container.addEventListener('mouseleave', () => {
+        clearTimeout(hoverTimer);
+      });
+      
+      // Also allow click to open gallery immediately
+      container.addEventListener('click', (e) => {
+        // Only open gallery if not clicking on a link/button inside the container
+        if (e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON') {
+          clearTimeout(hoverTimer);
+          showGallery(images, 0);
+        }
+      });
+    }
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- code for map -->
+ <!-- Map Section -->
+<section class="map-section">
+  <h2>📍 Visit Our Store Location</h2>
+  <div class="map-container">
+    <iframe
+      src="https://www.openstreetmap.org/export/embed.html?bbox=72.835%2C19.08%2C72.88%2C19.12&layer=mapnik&marker=19.10%2C72.86"
+      frameborder="0"
+      scrolling="no"
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+/* Map Section */
+.map-section {
+  padding: 60px 20px;
+  background: linear-gradient(to bottom, #e6fff7, #f4fff9);
+  text-align: center;
+}
+
+.map-section h2 {
+  font-size: 2.2rem;
+  color: #0f4d3f;
+  margin-bottom: 30px;
+}
+
+.map-container {
+  width: 90%;
+  max-width: 1000px;
+  height: 500px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #2eb67d;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

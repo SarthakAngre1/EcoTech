@@ -1,0 +1,900 @@
+{% extends "base.html" %}
+
+{% block title %}Franchise Opportunities - EcoTech{% endblock %}
+
+{% block content %}
+<div class="franchise-container">
+
+  <!-- Hero Section -->
+  <section class="franchise-hero">
+    <div class="hero-content">
+      <h1>Franchise Opportunities</h1>
+      <p>Bring <span class="brand">EcoTech</span> to your city. Join our mission of sustainability, refurbishment, and smart retail.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-count="50">0</span>
+          <span class="stat-label">Locations</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-count="95">0</span>
+          <span class="stat-label">Success Rate</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-count="360">0</span>
+          <span class="stat-label">Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="eco-pulse"></div>
+    </div>
+  </section>
+
+  <!-- Why Join Section -->
+  <section class="franchise-info">
+    <h2>Why Partner with <span class="brand">EcoTech</span>?</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="card-icon">🌱</div>
+        <h3>Sustainable Business Model</h3>
+        <p>Be part of the eco-friendly revolution by offering refurbished and recycled products that reduce e-waste.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">📈</div>
+        <h3>Growing Green Market</h3>
+        <p>Tap into the booming $400B+ green-tech industry with our proven business model and brand recognition.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">🤝</div>
+        <h3>Comprehensive Support</h3>
+        <p>We provide training, marketing, inventory management, and operational support to all our partners.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Requirements Section -->
+  <section class="franchise-requirements">
+    <div class="requirements-content">
+      <div class="requirements-text">
+        <h2>What We Look For in Partners</h2>
+        <ul>
+          <li>Genuine passion for sustainability & innovation</li>
+          <li>Minimum investment of ₹15-20 lakhs</li>
+          <li>800-1200 sq.ft retail space in commercial area</li>
+          <li>Commitment to quality customer service</li>
+          <li>Business acumen and local market knowledge</li>
+        </ul>
+      </div>
+      <div class="requirements-visual">
+        <div class="visual-card">
+          <div class="card-number">1</div>
+          <p>Initial Consultation</p>
+        </div>
+        <div class="visual-card">
+          <div class="card-number">2</div>
+          <p>Location Approval</p>
+        </div>
+        <div class="visual-card">
+          <div class="card-number">3</div>
+          <p>Agreement Signing</p>
+        </div>
+        <div class="visual-card">
+          <div class="card-number">4</div>
+          <p>Launch & Support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <h2>Hear From Our Franchise Partners</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          "Joining EcoTech was the best business decision I've made. The support system is incredible, and the eco-friendly mission resonates with customers."
+        </div>
+        <div class="testimonial-author">
+          <strong>Rajesh Kumar</strong>
+          <span>EcoTech Mumbai</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          "The training and ongoing support have been exceptional. We're not just running a business; we're making a difference in our community."
+        </div>
+        <div class="testimonial-author">
+          <strong>Priya Sharma</strong>
+          <span>EcoTech Bangalore</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="franchise-apply">
+    <div class="apply-content">
+      <h2>Ready to Make a Difference?</h2>
+      <p>Join the EcoTech family and build a sustainable business that benefits both your community and the planet.</p>
+      <div class="apply-options">
+        <a href="mailto:ecotech.india@outlook.com" class="apply-btn primary">
+          <span class="btn-icon">📩</span>
+          Apply for Franchise
+        </a>
+        <a href="{% url 'contact' %}" class="apply-btn secondary">
+          <span class="btn-icon">💬</span>
+          Request Information
+        </a>
+      </div>
+      <p class="contact-email">Email us at: <a href="mailto:ecotech.india@outlook.com">ecotech.india@outlook.com</a></p>
+    </div>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <h3 class="link">Useful Links:</h3>
+ <div class="listfoot">
+  <div class="column"> 
+    <a href="{% url 'about' %}" class="footer-link">About</a> 
+    <a href="{% url 'contact' %}" class="footer-link">Contact</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'privacy' %}" class="footer-link">Privacy</a> 
+    <a href="{% url 'careers' %}" class="footer-link">Careers</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'partner' %}" class="footer-link">Partner</a> 
+    <a href="{% url 'franchise' %}" class="footer-link">Franchise</a>
+  </div>
+</div>
+
+
+    <div class="foot">
+      <div class="all">
+        <p class="all">© 2025 EcoTech. All Rights Reserved.</p>
+      </div>
+      <div class="download-app">
+        <a href="https://en.wikipedia.org/wiki/App_Store_(Apple)">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+        </a>
+        <a href="https://play.google.com/">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/512px-Google_Play_Store_badge_EN.svg.png" alt="Google Play">
+        </a>
+      </div>
+  <div class="social-icons">
+  <a href="https://facebook.com" aria-label="Facebook">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.05-.5 7-4.76 7-9.95z"/>
+    </svg>
+  </a>
+  
+  <a href="https://twitter.com" aria-label="Twitter">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+    </svg>
+  </a>
+  
+
+<div class="social-icons">
+  <!-- Other social icons -->
+  <a href="https://instagram.com" aria-label="Instagram" class="instagram">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="white"/>
+    </svg>
+  </a>
+  <!-- Other social icons -->
+</div>
+  
+  <a href="https://linkedin.com" aria-label="LinkedIn">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+    </svg>
+  </a>
+  
+  <a href="https://youtube.com" aria-label="YouTube">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/>
+    </svg>
+  </a>
+</div>
+
+    </div>
+  </footer> 
+<!-- Scoped Styles -->
+<style>
+  .franchise-container {
+    margin-top: 70px;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2d3a3a;
+    line-height: 1.6;
+  }
+
+  /* Hero Section */
+  .franchise-hero {
+    display: flex;
+    align-items: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .franchise-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%232e7d32' stroke-width='0.5' opacity='0.2'/%3E%3Cpath d='M30,30 L70,70 M30,70 L70,30' stroke='%232e7d32' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 0.1;
+  }
+  
+  .hero-content {
+    flex: 1;
+    max-width: 600px;
+    z-index: 2;
+  }
+  
+  .franchise-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #1b5e20;
+    margin-bottom: 1rem;
+  }
+  
+  .franchise-hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    color: #388e3c;
+  }
+  
+  .brand {
+    color: #1b5e20;
+    font-weight: 700;
+  }
+  
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  
+  .stat {
+    text-align: center;
+  }
+  
+  .stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2e7d32;
+    transition: all 0.5s ease-out;
+  }
+  
+  .stat-label {
+    font-size: 0.9rem;
+    color: #4caf50;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+  }
+  
+  .eco-pulse {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #4caf50 0%, #a5d6a7 70%, #e8f5e9 100%);
+    position: relative;
+    animation: pulse 3s infinite;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(76, 175, 80, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+  }
+
+  /* Info Section */
+  .franchise-info {
+    padding: 5rem 2rem;
+    background: #fff;
+  }
+  
+  .franchise-info h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #1b5e20;
+  }
+  
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .info-card {
+    background: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    text-align: center;
+    border-top: 4px solid #4caf50;
+  }
+  
+  .info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  }
+  
+  .card-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .info-card h3 {
+    margin-bottom: 1rem;
+    color: #2e7d32;
+    font-size: 1.4rem;
+  }
+  
+  .info-card p {
+    color: #616161;
+    line-height: 1.6;
+  }
+
+  /* Requirements Section */
+  .franchise-requirements {
+    padding: 5rem 2rem;
+    background: linear-gradient(to right, #f1f8e9 0%, #e8f5e9 100%);
+  }
+  
+  .requirements-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  
+  .requirements-text h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: #1b5e20;
+  }
+  
+  .requirements-text ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .requirements-text li {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+    position: relative;
+    font-size: 1.1rem;
+  }
+  
+  .requirements-text li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: bold;
+  }
+  
+  .requirements-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  
+  .visual-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+  }
+  
+  .visual-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-number {
+    width: 40px;
+    height: 40px;
+    background: #4caf50;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-weight: bold;
+  }
+  
+  .visual-card p {
+    font-size: 0.9rem;
+    color: #616161;
+    margin: 0;
+  }
+
+  /* Testimonials */
+  .testimonials {
+    padding: 5rem 2rem;
+    background: #fff;
+  }
+  
+  .testimonials h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #1b5e20;
+  }
+  
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .testimonial-card {
+    background: #e8f5e9;
+    padding: 2rem;
+    border-radius: 12px;
+    position: relative;
+  }
+  
+  .testimonial-card:before {
+    content: '"';
+    font-size: 5rem;
+    color: #c8e6c9;
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    line-height: 1;
+  }
+  
+  .testimonial-text {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .testimonial-author {
+    font-weight: 600;
+  }
+  
+  .testimonial-author span {
+    display: block;
+    font-weight: normal;
+    font-size: 0.9rem;
+    color: #616161;
+  }
+
+  /* Apply Section - FIXED */
+  .franchise-apply {
+    padding: 5rem 2rem;
+    background: #ffffff !important;
+    color: #2d3a3a;
+    text-align: center;
+  }
+  
+  .apply-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .franchise-apply h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1b5e20;
+  }
+  
+  .franchise-apply p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #616161;
+  }
+  
+  .apply-options {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  
+  .apply-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .apply-btn.primary {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    color: #fff;
+  }
+  
+  .apply-btn.secondary {
+    background: transparent;
+    color: #2e7d32;
+    border: 2px solid #2e7d32;
+  }
+  
+  .apply-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .apply-btn.primary:hover {
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+  }
+  
+  .apply-btn.secondary:hover {
+    background: rgba(46, 125, 50, 0.1);
+  }
+  
+  .btn-icon {
+    margin-right: 0.5rem;
+  }
+  
+  .contact-email {
+    font-size: 1.1rem;
+    color: #616161;
+  }
+  
+  .contact-email a {
+    color: #2e7d32;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+  
+  .contact-email a:hover {
+    color: #1b5e20;
+  }
+
+  /* White spacer to ensure smooth transition to footer */
+  .footer-spacer {
+    background: #ffffff;
+    height: 1px;
+    width: 100%;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .franchise-hero {
+      flex-direction: column;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    
+    .hero-stats {
+      justify-content: center;
+    }
+    
+    .eco-pulse {
+      width: 200px;
+      height: 200px;
+      margin-top: 2rem;
+    }
+    
+    .requirements-content {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .franchise-hero h1 {
+      font-size: 2.2rem;
+    }
+    
+    .info-grid, .testimonial-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .apply-options {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .apply-btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+  }
+    
+footer {
+  background-color: #004d40;
+  color: white;
+  padding: 2rem 1rem 0;
+  width: 100%;
+}
+
+.link {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.listfoot {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 120px;
+  padding: 0.5rem;
+}
+
+.column p {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.column p:hover {
+  color: #b2dfdb;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.navbar {
+  flex: 1;
+  min-width: 200px;
+}
+
+.all {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.download-app {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.download-app img {
+  height: 40px;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+ .social-icons {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+  }
+  
+  .social-icons a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: #004d40; /* Your brand color */
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+  }
+  
+  .social-svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+    transition: all 0.3s ease;
+  }
+  
+  /* Hover Effects */
+  .social-icons a:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* Individual Brand Colors on Hover */
+  .social-icons a:hover .social-svg {
+    transform: scale(1.2);
+  }
+  
+  .social-icons a:hover:nth-child(1) { background: #1877f2; } /* Facebook */
+  .social-icons a:hover:nth-child(2) { background: #1da1f2; } /* Twitter */
+  .social-icons a:hover:nth-child(3) { background: #e1306c; } /* Instagram */
+  .social-icons a:hover:nth-child(4) { background: #0077b5; } /* LinkedIn */
+  .social-icons a:hover:nth-child(5) { background: #ff0000; } /* YouTube */
+  
+  /* Special Instagram Gradient */
+  .social-icons a:nth-child(3) .social-svg {
+    fill: url(#insta-gradient);
+  }
+  
+  .social-icons a:nth-child(3):hover .social-svg {
+    fill: white;
+  }
+  
+  /* Pulse Animation */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .social-icons a:hover {
+    animation: pulse 0.5s ease;
+  }
+ 
+  /* Instagram specific styles */
+  .social-icons a.instagram {
+    background: #004d40; /* Dark green by default */
+  }
+  
+  .social-icons a.instagram svg {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .social-icons a.instagram:hover {
+    background: #E1306C; /* Instagram pink */
+    animation: insta-pulse 0.5s ease;
+  }
+@media (max-width: 768px) {
+  .listfoot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .foot {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .download-app {
+    order: 1;
+  }
+  
+  .navbar {
+    order: 2;
+  }
+  
+  .social-icons {
+    order: 3;
+  }
+}
+
+
+/*footer buttons*/
+
+  .listfoot {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  .listfoot .column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  
+.footer-link {
+  color: #f8f9fa;              /* white text */
+  text-decoration: none;       /* no underline */
+  font-weight: 500;            /* slightly bolder */
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff; /* pure white */
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 
+               0 0 12px rgba(255, 255, 255, 0.4);
+}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Number counter animation
+    function animateCounter(element, target, duration) {
+      let start = 0;
+      const increment = target / (duration / 16); // 16ms per frame for 60fps
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) {
+          element.textContent = target + (element.getAttribute('data-count') === '95' ? '%' : '+');
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(start) + (element.getAttribute('data-count') === '95' ? '%' : '+');
+        }
+      }, 16);
+    }
+
+    // Function to check if element is in viewport
+    function isInViewport(element) {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+      );
+    }
+
+    // Animate counters when they come into view
+    const counterElements = document.querySelectorAll('.stat-number');
+    let countersAnimated = false;
+
+    function checkCounters() {
+      if (!countersAnimated && counterElements.length > 0 && isInViewport(counterElements[0])) {
+        countersAnimated = true;
+        
+        counterElements.forEach(element => {
+          const target = parseInt(element.getAttribute('data-count'));
+          animateCounter(element, target, 2000); // 2000ms duration
+        });
+        
+        // Remove the event listener after animation
+        window.removeEventListener('scroll', checkCounters);
+      }
+    }
+
+    // Check on load and scroll
+    checkCounters();
+    window.addEventListener('scroll', checkCounters);
+    
+    // Also trigger on load if already in view
+    setTimeout(checkCounters, 100);
+  });
+</script>
+{% endblock %}

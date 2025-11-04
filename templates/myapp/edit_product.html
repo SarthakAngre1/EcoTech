@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product - EcoTech{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        padding-top: 80px; /* Increased padding for better spacing */
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    /* Background animation elements */
+    .eco-bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+    
+    .eco-particle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.15;
+        animation: float 20s infinite linear;
+    }
+    
+    .eco-leaf {
+        position: absolute;
+        opacity: 0.1;
+        animation: float 25s infinite linear;
+        font-size: 24px;
+        color: #28a745;
+    }
+    
+    .eco-circuit {
+        position: absolute;
+        opacity: 0.07;
+        animation: pulse 15s infinite alternate;
+        border: 1px solid #6f42c1;
+        border-radius: 50%;
+    }
+    
+    @keyframes float {
+        0% {
+            transform: translateY(0) rotate(0deg);
+        }
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+        }
+    }
+    
+    @keyframes pulse {
+        0% {
+            transform: scale(0.5);
+            opacity: 0.05;
+        }
+        100% {
+            transform: scale(1.5);
+            opacity: 0.1;
+        }
+    }
+    
+    .form-control:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+    
+    .img-thumbnail {
+        transition: transform 0.2s;
+        max-width: 100%;
+    }
+    
+    .img-thumbnail:hover {
+        transform: scale(1.05);
+    }
+    
+    .card {
+        border: 1px solid rgba(0,0,0,.125);
+        border-radius: 0.375rem;
+    }
+    
+    .card-body {
+        padding: 1.25rem;
+    }
+    
+    .text-muted {
+        color: #6c757d !important;
+    }
+    
+    .main-content {
+        position: relative;
+        z-index: 1;
+    }
+</style>
+
+<!-- EcoTech Background Animation -->
+<div class="eco-bg-animation" id="ecoAnimation"></div>
+
+<div class="container py-5 main-content">
+    <h2 class="mb-4 text-center">Edit Product - {{ product.name }}</h2>
+    <div class="card shadow p-4 mx-auto" style="max-width: 800px;">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Render non-image fields -->
+            {% for field in form %}
+                {% if field.name != 'image1' and field.name != 'image2' and field.name != 'image3' and field.name != 'image4' and field.name != 'clear_image1' and field.name != 'clear_image2' and field.name != 'clear_image3' and field.name != 'clear_image4' %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <div class="text-danger">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            
+            <!-- Image upload section -->
+            <div class="mb-4">
+                <h5 class="mb-3">Product Images</h5>
+                <div class="row">
+                    <!-- Image 1 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <label for="id_image1" class="form-label">Image 1 (Primary)</label>
+                                <input type="file" class="form-control" id="id_image1" name="image1" accept="image/*">
+                                
+                                {% with existing_images.0 as image %}
+                                    {% if image %}
+                                        <div class="mt-2 text-center">
+                                            <p class="small text-muted">Current Image:</p>
+                                            <img src="{{ image.image.url }}" alt="Current image 1" class="img-thumbnail mt-2" style="max-height: 150px;">
+                                            <div class="form-check mt-2">
+                                                <input class="form-check-input" type="checkbox" id="clear_image1" name="clear_image1">
+                                                <label class="form-check-label" for="clear_image1">
+                                                    Remove this image
+                                                </label>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="mt-2 text-center">
+                                            <p class="small text-muted">No image uploaded</p>
+                                        </div>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 2 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <label for="id_image2" class="form-label">Image 2</label>
+                                <input type="file" class="form-control" id="id_image2" name="image2" accept="image/*">
+                                
+                                {% with existing_images.1 as image %}
+                                    {% if image %}
+                                        <div class="mt-2 text-center">
+                                            <p class="small text-muted">Current Image:</p>
+                                            <img src="{{ image.image.url }}" alt="Current image 2" class="img-thumbnail mt-2" style="max-height: 150px;">
+                                            <div class="form-check mt-2">
+                                                <input class="form-check-input" type="checkbox" id="clear_image2" name="clear_image2">
+                                                <label class="form-check-label" for="clear_image2">
+                                                    Remove this image
+                                                </label>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="mt-2 text-center">
+                                            <p class="small text-muted">No image uploaded</p>
+                                        </div>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 3 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <label for="id_image3" class="form-label">Image 3</label>
+                                <input type="file" class="form-control" id="id_image3" name="image3" accept="image/*">
+                                
+                                {% with existing_images.2 as image %}
+                                    {% if image %}
+                                        <div class="mt-2 text-center">
+                                            <p class="small text-muted">Current Image:</p>
+                                            <img src="{{ image.image.url }}" alt="Current image 3" class="img-thumbnail mt-2" style="max-height: 150px;">
+                                            <div class="form-check mt-2">
+                                                <input class="form-check-input" type="checkbox" id="clear_image3" name="clear_image3">
+                                                <label class="form-check-label" for="clear_image3">
+                                                    Remove this image
+                                                </label>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="mt-2 text-center">
+                                            <p class="small text-muted">No image uploaded</p>
+                                        </div>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 4 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <label for="id_image4" class="form-label">Image 4</label>
+                                <input type="file" class="form-control" id="id_image4" name="image4" accept="image/*">
+                                
+                                {% with existing_images.3 as image %}
+                                    {% if image %}
+                                        <div class="mt-2 text-center">
+                                            <p class="small text-muted">Current Image:</p>
+                                            <img src="{{ image.image.url }}" alt="Current image 4" class="img-thumbnail mt-2" style="max-height: 150px;">
+                                            <div class="form-check mt-2">
+                                                <input class="form-check-input" type="checkbox" id="clear_image4" name="clear_image4">
+                                                <label class="form-check-label" for="clear_image4">
+                                                    Remove this image
+                                                </label>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="mt-2 text-center">
+                                            <p class="small text-muted">No image uploaded</p>
+                                        </div>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-success flex-fill">Update Product</button>
+                <a href="{% url 'product_list' %}" class="btn btn-secondary flex-fill">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ecoAnimation = document.getElementById('ecoAnimation');
+        const colors = ['#28a745', '#20c997', '#17a2b8', '#6f42c1', '#fd7e14'];
+        const leafIcons = ['🌿', '🍃', '🌱', '🎋', '🌲'];
+        
+        // Create particles
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('eco-particle');
+            particle.style.width = Math.random() * 20 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 5) + 's';
+            ecoAnimation.appendChild(particle);
+        }
+        
+        // Create leaves
+        for (let i = 0; i < 15; i++) {
+            const leaf = document.createElement('div');
+            leaf.classList.add('eco-leaf');
+            leaf.textContent = leafIcons[Math.floor(Math.random() * leafIcons.length)];
+            leaf.style.left = Math.random() * 100 + '%';
+            leaf.style.top = Math.random() * 100 + '%';
+            leaf.style.animationDuration = (Math.random() * 25 + 15) + 's';
+            leaf.style.animationDelay = (Math.random() * 5) + 's';
+            ecoAnimation.appendChild(leaf);
+        }
+        
+        // Create circuit elements
+        for (let i = 0; i < 10; i++) {
+            const circuit = document.createElement('div');
+            circuit.classList.add('eco-circuit');
+            circuit.style.width = Math.random() * 100 + 50 + 'px';
+            circuit.style.height = circuit.style.width;
+            circuit.style.left = Math.random() * 100 + '%';
+            circuit.style.top = Math.random() * 100 + '%';
+            circuit.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            circuit.style.animationDelay = (Math.random() * 5) + 's';
+            ecoAnimation.appendChild(circuit);
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,1028 @@
+{% extends "base.html" %}
+{% block title %}Our Partners - EcoTech{% endblock %}
+
+{% block content %}
+<style>
+    /* Add this CSS to remove space above footer */
+    .partners-container {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    
+    .cta-section {
+        margin-bottom: 0 !important;
+        padding-bottom: 5rem; /* Keep only bottom padding */
+    }
+    
+    /* Ensure footer starts immediately after last section */
+    footer {
+        margin-top: 0 !important;
+        padding-top: 2rem;
+    }
+   :root {
+    --ecotech-green: #2E8B57;
+    --ecotech-light: #E8F5E9;
+    --ecotech-accent: #8BC34A;
+    --ecotech-dark: #1B5E20;
+    --ecotech-blue: #4FC3F7;
+    --ecotech-white: #FFFFFF;
+    --ecotech-gray: #ced3d5;
+    --transition: all 0.3s ease;
+
+    /* Blur / Glassmorphism variables */
+    --ecotech-blur-bg: rgba(255, 255, 255, 0.2); /* Transparent layer */
+    --ecotech-blur-filter: blur(10px); /* Blur intensity */
+    --ecotech-blur-border: 1px solid rgba(255, 255, 255, 0.3); /* Optional border */
+}
+
+    
+    .partners-container {
+        margin-top: 70px;
+        background: var(--ecotech-gray);
+        min-height: 100vh;
+    }
+    
+    /* Hero Section */
+    .partners-hero {
+        position: relative;
+        height: 70vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        background:   linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                    url("https://images.unsplash.com/photo-1637094408647-0d81d08f81b5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8cGFydG5lcnN8ZW58MHx8MHx8fDA%3D") center/cover no-repeat;
+        padding: 2rem;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+    
+    .hero-content {
+        max-width: 800px;
+        z-index: 2;
+    }
+    
+    .partners-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .partners-hero p {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+    
+    .stat-circle {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        width: 120px;
+        height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(5px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+    }
+    
+    /* Partnership Types */
+    .partnership-types {
+        padding: 5rem 2rem;
+        background: var(--ecotech-white);
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+        padding-bottom: 1rem;
+    }
+    
+    .section-title:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--ecotech-green);
+        border-radius: 2px;
+    }
+    
+    .types-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .type-card {
+        background: var(--ecotech-light);
+        padding: 2rem;
+        border-radius: 12px;
+        text-align: center;
+        transition: var(--transition);
+        border-left: 4px solid var(--ecotech-green);
+    }
+    
+    .type-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .type-icon {
+        font-size: 2.5rem;
+        color: var(--ecotech-green);
+        margin-bottom: 1rem;
+    }
+    
+    /* Partners Grid */
+    .partners-grid-section {
+        padding: 5rem 2rem;
+        background: var(--ecotech-light);
+    }
+    
+    .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .partner-card {
+        background: var(--ecotech-white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transition: var(--transition);
+        text-align: center;
+    }
+    
+    .partner-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    }
+    
+    .partner-logo {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: var(--ecotech-white);
+    }
+    
+    .partner-logo img {
+        max-width: 150px;
+        max-height: 80px;
+        transition: var(--transition);
+        filter: grayscale(100%);
+        opacity: 0.8;
+    }
+    
+    .partner-card:hover .partner-logo img {
+        filter: grayscale(0%);
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    
+    .partner-info {
+        padding: 1.5rem;
+        background: var(--ecotech-green);
+        color: var(--ecotech-white);
+    }
+    
+    .partner-info h3 {
+        margin-bottom: 0.5rem;
+    }
+    
+    .partner-info p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    /* Impact Section */
+    .impact-section {
+        padding: 5rem 2rem;
+        background: var(--ecotech-green);
+        color: var(--ecotech-white);
+        text-align: center;
+    }
+    
+    .impact-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .impact-stat {
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        backdrop-filter: blur(5px);
+        transition: var(--transition);
+    }
+    
+    .impact-stat:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .impact-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--ecotech-white);
+    }
+    
+    .impact-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+    
+    /* Video Section */
+    .video-section {
+        padding: 5rem 2rem;
+        text-align: center;
+        background: var(--ecotech-white);
+    }
+    
+    .video-container {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    
+    .video-container iframe {
+        width: 100%;
+        height: 500px;
+        border: none;
+    }
+    
+    /* Testimonials */
+    .testimonials-section {
+        padding: 5rem 2rem;
+        background: var(--ecotech-light);
+    }
+    
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .testimonial-card {
+        background: var(--ecotech-white);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        position: relative;
+    }
+    
+    .testimonial-card:before {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        font-size: 4rem;
+        color: var(--ecotech-green);
+        opacity: 0.2;
+        font-family: Georgia, serif;
+    }
+    
+    .testimonial-text {
+        margin-bottom: 1.5rem;
+        font-style: italic;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+    }
+    
+    .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        margin-right: 1rem;
+        background: var(--ecotech-green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+    }
+    
+    .author-info h4 {
+        margin-bottom: 0.2rem;
+    }
+    
+    .author-info p {
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+        padding: 5rem 2rem;
+        background: linear-gradient(135deg, var(--ecotech-green) 0%, var(--ecotech-dark) 100%);
+        color: var(--ecotech-white);
+        text-align: center;
+    }
+    
+    .cta-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+    
+    .btn-primary {
+        background: var(--ecotech-white);
+        color: var(--ecotech-green);
+        padding: 12px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        border: 2px solid var(--ecotech-white);
+    }
+    
+    .btn-primary:hover {
+        background: transparent;
+        color: var(--ecotech-white);
+        transform: translateY(-3px);
+    }
+    
+    .btn-secondary {
+        background: transparent;
+        color: var(--ecotech-white);
+        padding: 12px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        border: 2px solid var(--ecotech-white);
+    }
+    
+    .btn-secondary:hover {
+        background: var(--ecotech-white);
+        color: var(--ecotech-green);
+        transform: translateY(-3px);
+    }
+    
+    /* Animation Classes */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s, transform 0.8s;
+    }
+    
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .partners-hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .partners-hero p {
+            font-size: 1.2rem;
+        }
+        
+        .hero-stats {
+            gap: 1.5rem;
+        }
+        
+        .stat-circle {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+        }
+        
+        .video-container iframe {
+            height: 300px;
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    
+  /*footer*/
+  
+footer {
+  background-color: #004d40;
+  color: white;
+  padding: 2rem 1rem 0;
+  width: 100%;
+}
+
+.link {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.listfoot {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 120px;
+  padding: 0.5rem;
+}
+
+.column p {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.column p:hover {
+  color: #b2dfdb;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.navbar {
+  flex: 1;
+  min-width: 200px;
+}
+
+.all {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.download-app {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.download-app img {
+  height: 40px;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+ .social-icons {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+  }
+  
+  .social-icons a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: #004d40; /* Your brand color */
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+  }
+  
+  .social-svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+    transition: all 0.3s ease;
+  }
+  
+  /* Hover Effects */
+  .social-icons a:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* Individual Brand Colors on Hover */
+  .social-icons a:hover .social-svg {
+    transform: scale(1.2);
+  }
+  
+  .social-icons a:hover:nth-child(1) { background: #1877f2; } /* Facebook */
+  .social-icons a:hover:nth-child(2) { background: #1da1f2; } /* Twitter */
+  .social-icons a:hover:nth-child(3) { background: #e1306c; } /* Instagram */
+  .social-icons a:hover:nth-child(4) { background: #0077b5; } /* LinkedIn */
+  .social-icons a:hover:nth-child(5) { background: #ff0000; } /* YouTube */
+  
+  /* Special Instagram Gradient */
+  .social-icons a:nth-child(3) .social-svg {
+    fill: url(#insta-gradient);
+  }
+  
+  .social-icons a:nth-child(3):hover .social-svg {
+    fill: white;
+  }
+  
+  /* Pulse Animation */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .social-icons a:hover {
+    animation: pulse 0.5s ease;
+  }
+ 
+  /* Instagram specific styles */
+  .social-icons a.instagram {
+    background: #004d40; /* Dark green by default */
+  }
+  
+  .social-icons a.instagram svg {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .social-icons a.instagram:hover {
+    background: #E1306C; /* Instagram pink */
+    animation: insta-pulse 0.5s ease;
+  }
+@media (max-width: 768px) {
+  .listfoot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .foot {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .download-app {
+    order: 1;
+  }
+  
+  .navbar {
+    order: 2;
+  }
+  
+  .social-icons {
+    order: 3;
+  }
+}
+
+
+/*footer buttons*/
+
+  .listfoot {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  .listfoot .column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  
+.footer-link {
+  color: #f8f9fa;              /* white text */
+  text-decoration: none;       /* no underline */
+  font-weight: 500;            /* slightly bolder */
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff; /* pure white */
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 
+               0 0 12px rgba(255, 255, 255, 0.4);
+}
+</style>
+
+<div class="partners-container">
+    <!-- Hero Section -->
+    <div class="partners-hero">
+        <div class="hero-content">
+            <h1>Our Valued Partners</h1>
+            <p>Collaborating for a sustainable future 🌱</p>
+            
+            <div class="hero-stats">
+                <div class="stat-circle fade-in">
+                    <span class="stat-number" id="partnerCount">50</span>
+                    <span class="stat-label">Partners</span>
+                </div>
+                <div class="stat-circle fade-in">
+                    <span class="stat-number" id="projectCount">120</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-circle fade-in">
+                    <span class="stat-number" id="impactCount">15</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partnership Types -->
+    <div class="partnership-types">
+        <h2 class="section-title">Types of Partnerships</h2>
+        <div class="types-grid">
+            <div class="type-card fade-in">
+                <div class="type-icon">💼</div>
+                <h3>Corporate Partnerships</h3>
+                <p>Businesses that support our mission through funding, resources, and employee engagement programs.</p>
+            </div>
+            <div class="type-card fade-in">
+                <div class="type-icon">🏛️</div>
+                <h3>Government Collaborations</h3>
+                <p>Working with local and national governments to implement large-scale environmental initiatives.</p>
+            </div>
+            <div class="type-card fade-in">
+                <div class="type-icon">🔬</div>
+                <h3>Research Institutions</h3>
+                <p>Academic partners who help drive innovation through cutting-edge environmental research.</p>
+            </div>
+           
+        </div>
+    </div>
+
+      <div class="partners-grid-section">
+    <h2 class="section-title">Our Featured Partners</h2>
+    <div class="partners-grid">
+      <!-- Partner 1 -->
+      <div class="partner-card">
+        <div class="partner-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
+        </div>
+        <div class="partner-info">
+          <h3>Google</h3>
+          <p>Technology & Innovation</p>
+        </div>
+      </div>
+
+      <!-- Partner 2 -->
+      <div class="partner-card">
+        <div class="partner-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+        </div>
+        <div class="partner-info">
+          <h3>Amazon</h3>
+          <p>Sustainability Initiatives</p>
+        </div>
+      </div>
+
+      <!-- Partner 3 -->
+      <div class="partner-card">
+        <div class="partner-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple">
+        </div>
+        <div class="partner-info">
+          <h3>Apple</h3>
+          <p>Renewable Energy</p>
+        </div>
+      </div>
+
+      <!-- Partner 4 -->
+      <div class="partner-card">
+        <div class="partner-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft">
+        </div>
+        <div class="partner-info">
+          <h3>Microsoft</h3>
+          <p>Carbon Neutral Programs</p>
+        </div>
+      </div>
+
+      <!-- Partner 5 -->
+      <div class="partner-card">
+        <div class="partner-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM">
+        </div>
+        <div class="partner-info">
+          <h3>IBM</h3>
+          <p>AI for Sustainability</p>
+        </div>
+      </div>
+
+      <!-- Partner 6 -->
+    
+      <!-- Intel -->
+      <div class="partner-card">
+  <div class="partner-logo">
+    <img 
+    src="https://commons.wikimedia.org/wiki/Special:FilePath/Intel_logo_%282020%2C_light_blue%29.svg" 
+
+    alt="Intel Logo"
+      style="max-width: 120px; height: auto;"
+    >
+  </div>
+  <div class="partner-info">
+    <h3>Intel</h3>
+    <p>Green Technology</p>
+  </div>
+</div>
+
+
+
+      <!-- Tesla -->
+      <div class="partner-card">
+        <div class="partner-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg" alt="Tesla">
+        </div>
+        <div class="partner-info">
+          <h3>Tesla</h3>
+          <p>Clean Energy Solutions</p>
+        </div>
+      </div>
+
+      <!-- NASA -->
+      <div class="partner-card">
+        <div class="partner-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="NASA">
+        </div>
+        <div class="partner-info">
+          <h3>NASA</h3>
+          <p>Climate Research</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+    <!-- Impact Section -->
+    <div class="impact-section">
+        <h2 class="section-title">Our Collective Impact</h2>
+        <div class="impact-stats">
+            <div class="impact-stat fade-in">
+                <div class="impact-number" id="treesPlanted">5M</div>
+                <div class="impact-label">Trees Planted</div>
+            </div>
+            <div class="impact-stat fade-in">
+                <div class="impact-number" id="co2Reduced">120K</div>
+                <div class="impact-label">Tons of CO₂ Reduced</div>
+            </div>
+            <div class="impact-stat fade-in">
+                <div class="impact-number" id="communities">350</div>
+                <div class="impact-label">Communities Supported</div>
+            </div>
+            <div class="impact-stat fade-in">
+                <div class="impact-number" id="investment">$25M</div>
+                <div class="impact-label">Green Investment</div>
+            </div>
+        </div>
+    </div>
+
+ 
+    <!-- Testimonials -->
+    <div class="testimonials-section">
+        <h2 class="section-title">What Our Partners Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">Working with EcoTech has transformed our approach to sustainability. Their innovative solutions have helped us reduce our carbon footprint by 40% in just two years.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SG</div>
+                    <div class="author-info">
+                        <h4>Sarah Johnson</h4>
+                        <p>Sustainability Director, Google</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">The partnership with EcoTech has been invaluable for our environmental initiatives. Their expertise and dedication to creating real change is truly inspiring.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MR</div>
+                    <div class="author-info">
+                        <h4>Michael Rodriguez</h4>
+                        <p>CEO, GreenFuture Inc.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">EcoTech's innovative approach to environmental challenges has helped us implement sustainable practices across our operations. Their team is knowledgeable, professional, and passionate.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AL</div>
+                    <div class="author-info">
+                        <h4>Amanda Lee</h4>
+                        <p>Environmental Officer, Microsoft</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="cta-content">
+            <h2>Join Our Mission</h2>
+            <p>Become part of our growing network of partners dedicated to creating a sustainable future for all.</p>
+            <div class="cta-buttons">
+                <a href="/contact" class="btn-primary">Become a Partner</a>
+                <a href="{% url 'solar_panels' %}" class="btn-secondary">View Our Solar Projects</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <h3 class="link">Useful Links:</h3>
+ <div class="listfoot">
+  <div class="column"> 
+    <a href="{% url 'about' %}" class="footer-link">About</a> 
+    <a href="{% url 'contact' %}" class="footer-link">Contact</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'privacy' %}" class="footer-link">Privacy</a> 
+    <a href="{% url 'careers' %}" class="footer-link">Careers</a> 
+  </div>
+  <div class="column">
+    <a href="{% url 'partner' %}" class="footer-link">Partner</a> 
+    <a href="{% url 'franchise' %}" class="footer-link">Franchise</a>
+  </div>
+</div>
+
+
+    <div class="foot">
+      <div class="all">
+        <p class="all">© 2025 EcoTech. All Rights Reserved.</p>
+      </div>
+      <div class="download-app">
+        <a href="https://en.wikipedia.org/wiki/App_Store_(Apple)">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+        </a>
+        <a href="https://play.google.com/">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/512px-Google_Play_Store_badge_EN.svg.png" alt="Google Play">
+        </a>
+      </div>
+  <div class="social-icons">
+  <a href="https://facebook.com" aria-label="Facebook">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.05-.5 7-4.76 7-9.95z"/>
+    </svg>
+  </a>
+  
+  <a href="https://twitter.com" aria-label="Twitter">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+    </svg>
+  </a>
+  
+
+<div class="social-icons">
+  <!-- Other social icons -->
+  <a href="https://instagram.com" aria-label="Instagram" class="instagram">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="white"/>
+    </svg>
+  </a>
+  <!-- Other social icons -->
+</div>
+  
+  <a href="https://linkedin.com" aria-label="LinkedIn">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+    </svg>
+  </a>
+  
+  <a href="https://youtube.com" aria-label="YouTube">
+    <svg class="social-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/>
+    </svg>
+  </a>
+</div>
+
+    </div>
+  </footer> 
+<script>
+    // Intersection Observer for fade-in elements
+    const elements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                
+                // If it's a stat item, start the counter
+                if (entry.target.classList.contains('stat-circle') || entry.target.classList.contains('impact-stat')) {
+                    const counterId = entry.target.querySelector('.stat-number') ? entry.target.querySelector('.stat-number').id : null;
+                    if (counterId) {
+                        const target = parseInt(entry.target.querySelector('.stat-number').getAttribute('data-target'));
+                        animateCounter(counterId, target);
+                    }
+                }
+            }
+        });
+    }, { threshold: 0.1 });
+
+    elements.forEach(element => observer.observe(element));
+
+    // Counter animation function
+    function animateCounter(id, target) {
+        let current = 0;
+        const element = document.getElementById(id);
+        
+        // Check if we've already animated this counter
+        if (element.getAttribute('data-animated') === 'true') return;
+        element.setAttribute('data-animated', 'true');
+        
+        const increment = target / 100;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                clearInterval(timer);
+                if (id === 'investment') {
+                    element.textContent = '$' + target + 'M';
+                } else if (id === 'co2Reduced') {
+                    element.textContent = target + 'K';
+                } else {
+                    element.textContent = target;
+                }
+            } else {
+                if (id === 'investment') {
+                    element.textContent = '$' + Math.floor(current) + 'M';
+                } else if (id === 'co2Reduced') {
+                    element.textContent = Math.floor(current) + 'K';
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }
+        }, 20);
+    }
+
+    // Initialize counters with target values
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('partnerCount').setAttribute('data-target', '50');
+        document.getElementById('projectCount').setAttribute('data-target', '120');
+        document.getElementById('impactCount').setAttribute('data-target', '15');
+        document.getElementById('treesPlanted').setAttribute('data-target', '5');
+        document.getElementById('co2Reduced').setAttribute('data-target', '120');
+        document.getElementById('communities').setAttribute('data-target', '350');
+        document.getElementById('investment').setAttribute('data-target', '25');
+    });
+</script>
+{% endblock %}

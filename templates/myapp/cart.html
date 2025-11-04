@@ -1,0 +1,750 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Your Cart - EcoTech{% endblock %}
+
+{% block extra_head %}
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<style>
+    /* EcoTech Cart Styles */
+    :root {
+        --eco-primary: #28a745;
+        --eco-primary-dark: #1f7a3d;
+        --eco-primary-light: #43C380;
+        --eco-secondary: #3A6351;
+        --eco-accent: #F0F8F4;
+        --eco-text: #2D3A34;
+        --eco-light-bg: #F9FBF8;
+        --eco-border: #DDE5DF;
+        --eco-card-shadow: 0 4px 20px rgba(40, 167, 69, 0.08);
+        --eco-card-shadow-hover: 0 10px 30px rgba(40, 167, 69, 0.15);
+        --eco-gradient: linear-gradient(135deg, #28a745 0%, #3A6351 100%);
+    }
+    
+    body {
+        background-color: var(--eco-light-bg);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        padding-top: 80px;
+    }
+    
+    .text-eco {
+        color: var(--eco-primary) !important;
+    }
+    
+    .bg-eco {
+        background-color: var(--eco-primary) !important;
+    }
+    
+    .leaf-decoration i {
+        color: var(--eco-primary-light);
+        font-size: 1.5rem;
+        animation: float 3s infinite ease-in-out;
+    }
+    
+    .leaf-decoration i:nth-child(2) {
+        animation-delay: 0.5s;
+    }
+    
+    .leaf-decoration i:nth-child(3) {
+        animation-delay: 1s;
+    }
+    
+    .eco-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: var(--eco-card-shadow);
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--eco-border);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .eco-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--eco-card-shadow-hover);
+    }
+    
+    .eco-card-header {
+        background: var(--eco-accent);
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--eco-border);
+        font-weight: 600;
+    }
+    
+    .eco-card-body {
+        padding: 1.5rem;
+    }
+    
+    .cart-item {
+        transition: all 0.3s ease;
+        padding: 1.5rem;
+    }
+    
+    .cart-item:hover {
+        background-color: var(--eco-light-bg);
+    }
+    
+    .cart-product-image {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        overflow: hidden;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--eco-accent);
+        flex-shrink: 0;
+    }
+    
+    .cart-product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .no-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--eco-primary);
+        font-size: 2rem;
+        background: var(--eco-accent);
+    }
+    
+    .eco-badge {
+        background: var(--eco-gradient);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+        z-index: 10;
+        position: absolute;
+        top: 8px;
+        left: 8px;
+    }
+    
+    .product-title {
+        font-weight: 600;
+        color: var(--eco-text);
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+        line-height: 1.3;
+    }
+    
+    .product-category {
+        font-size: 0.9rem;
+        color: var(--eco-secondary);
+        margin-bottom: 0.75rem;
+    }
+    
+    .carbon-info {
+        font-size: 0.85rem;
+        color: var(--eco-secondary);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    /* Improved Layout Structure */
+    .cart-item-grid {
+        display: grid;
+        grid-template-columns: 120px 1fr auto auto auto;
+        gap: 1.5rem;
+        align-items: center;
+        width: 100%;
+    }
+    
+    .product-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .price-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 120px;
+    }
+    
+    .unit-price {
+        font-size: 0.9rem;
+        color: var(--eco-secondary);
+        font-weight: 500;
+    }
+    
+    .item-total {
+        color: var(--eco-primary);
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+    
+    /* Quantity Controls - Improved */
+    .quantity-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        min-width: 140px;
+    }
+    
+    .quantity-controls {
+        background: white;
+        border: 2px solid var(--eco-border);
+        border-radius: 25px;
+        padding: 0.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .btn-quantity {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        border: none;
+        background: var(--eco-accent);
+    }
+    
+    .btn-decrease {
+        color: #dc3545;
+    }
+    
+    .btn-decrease:hover {
+        background: #dc3545;
+        color: white;
+        transform: scale(1.1);
+    }
+    
+    .btn-increase {
+        color: var(--eco-primary);
+    }
+    
+    .btn-increase:hover {
+        background: var(--eco-primary);
+        color: white;
+        transform: scale(1.1);
+    }
+    
+    .quantity {
+        font-weight: 700;
+        min-width: 50px;
+        text-align: center;
+        font-size: 1.2rem;
+        color: var(--eco-text);
+    }
+    
+    .quantity-label {
+        font-size: 0.85rem;
+        color: var(--eco-secondary);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Action Section */
+    .action-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        min-width: 80px;
+    }
+    
+    .btn-remove {
+        background: transparent;
+        border: 2px solid #f8d7da;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+        color: #dc3545;
+        padding: 0.75rem;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .btn-remove:hover {
+        background: #dc3545;
+        color: white;
+        border-color: #dc3545;
+        transform: scale(1.1);
+    }
+    
+    /* Summary Styles */
+    .summary-item {
+        font-size: 1rem;
+        padding: 0.5rem 0;
+    }
+    
+    .summary-total {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+    
+    .carbon-savings {
+        background: var(--eco-accent);
+        color: var(--eco-secondary);
+        border-radius: 12px;
+        padding: 1rem;
+        border-left: 4px solid var(--eco-primary);
+    }
+    
+    .btn-eco {
+        background: var(--eco-gradient);
+        border: none;
+        color: white;
+        border-radius: 12px;
+        padding: 1rem 2rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+    }
+    
+    .btn-eco:hover {
+        background: linear-gradient(135deg, var(--eco-primary-dark) 0%, #2D4A3D 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+    }
+    
+    .btn-eco-outline {
+        border: 2px solid var(--eco-primary);
+        color: var(--eco-primary);
+        border-radius: 12px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: transparent;
+    }
+    
+    .btn-eco-outline:hover {
+        background-color: var(--eco-primary);
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .eco-benefits {
+        padding-top: 1.5rem;
+        border-top: 2px solid var(--eco-border);
+    }
+    
+    .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+    }
+    
+    .benefit-item i {
+        font-size: 1.2rem;
+        color: var(--eco-primary);
+    }
+    
+    .eco-empty-state {
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--eco-card-shadow);
+    }
+    
+    .empty-icon {
+        width: 100px;
+        height: 100px;
+        background: var(--eco-accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        font-size: 3rem;
+        color: var(--eco-primary);
+    }
+    
+    /* Animations */
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .cart-item {
+        animation: slideIn 0.5s ease forwards;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .cart-item-grid {
+            grid-template-columns: 100px 1fr auto;
+            gap: 1rem;
+        }
+        
+        .price-info, .quantity-section, .action-section {
+            grid-column: 3;
+            grid-row: 1;
+        }
+        
+        .price-info {
+            align-items: flex-end;
+            gap: 0.25rem;
+        }
+        
+        .quantity-section {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            flex-direction: row;
+            justify-content: space-between;
+            background: var(--eco-accent);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+        
+        .action-section {
+            grid-column: 3;
+            grid-row: 1;
+            align-self: start;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .display-5 {
+            font-size: 2rem;
+        }
+        
+        .cart-item {
+            padding: 1.25rem;
+        }
+        
+        .cart-item-grid {
+            grid-template-columns: 80px 1fr;
+            gap: 1rem;
+        }
+        
+        .cart-product-image {
+            width: 80px;
+            height: 80px;
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+        }
+        
+        .action-section {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: end;
+            align-self: start;
+        }
+        
+        .price-info {
+            grid-column: 2;
+            grid-row: 2;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        
+        .quantity-section {
+            grid-column: 1 / -1;
+            grid-row: 3;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .container {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        
+        .eco-card-body {
+            padding: 1rem;
+        }
+        
+        .cart-item {
+            padding: 1rem;
+        }
+        
+        .quantity-controls {
+            gap: 0.75rem;
+            padding: 0.4rem;
+        }
+        
+        .btn-quantity {
+            width: 36px;
+            height: 36px;
+        }
+        
+        .quantity {
+            font-size: 1.1rem;
+            min-width: 40px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div class="text-center text-md-start mb-3 mb-md-0">
+                    <h1 class="display-5 fw-bold text-eco mb-2">Your Eco Cart</h1>
+                    <p class="lead text-muted">Every purchase supports our sustainability mission</p>
+                    <div class="d-flex justify-content-center justify-content-md-start">
+                        <div class="leaf-decoration">
+                            <i class="bi bi-leaf me-2"></i>
+                            <i class="bi bi-leaf me-2"></i>
+                            <i class="bi bi-leaf"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center text-md-end">
+                    <a href="{% url 'product_list' %}" class="btn btn-eco-outline">
+                        <i class="bi bi-arrow-left me-2"></i> Continue Shopping
+                    </a>
+                    {% if cart_items %}
+                    <div class="mt-2">
+                        <small class="text-muted">{{ cart_items|length }} eco-friendly items</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% if cart_items %}
+    <div class="row">
+        <!-- Cart Items -->
+        <div class="col-lg-8">
+            <div class="eco-card mb-4">
+                <div class="eco-card-header d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">Your Sustainable Selections</h3>
+                    <span class="badge bg-eco rounded-pill">{{ cart_items|length }} items</span>
+                </div>
+                <div class="eco-card-body p-0">
+                    {% for item in cart_items %}
+                    <div class="cart-item border-bottom" data-item-id="{{ item.id }}">
+                        <div class="cart-item-grid">
+                            <!-- Product Image -->
+                            <div class="cart-product-image position-relative">
+                                {% if item.product.images.first %}
+                                    <img src="{{ item.product.images.first.image.url }}" 
+                                         alt="{{ item.product.name }}" class="img-fluid rounded-3">
+                                {% else %}
+                                    <div class="no-image-placeholder rounded-3 d-flex align-items-center justify-content-center">
+                                        <i class="bi bi-image text-eco"></i>
+                                    </div>
+                                {% endif %}
+                                {% if item.product.is_eco_friendly %}
+                                <span class="eco-badge">
+                                    <i class="bi bi-leaf me-1"></i> Eco
+                                </span>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Product Details -->
+                            <div class="product-details">
+                                <h5 class="product-title">{{ item.product.name }}</h5>
+                                <p class="product-category">{{ item.product.category.name }}</p>
+                                {% if item.product.carbon_footprint %}
+                                <div class="carbon-info">
+                                    <i class="bi bi-cloud-fill"></i>
+                                    <span>Saves {{ item.product.carbon_footprint }}kg CO₂</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Price Section -->
+                            <div class="price-info">
+                                <div class="unit-price">₹{{ item.product.price }} each</div>
+                                <div class="item-total">₹{{ item.total_price }}</div>
+                            </div>
+                            
+                            <!-- Quantity Controls -->
+                            <div class="quantity-section">
+                                <div class="quantity-controls">
+                                    <a href="{% url 'decrease_quantity' item.id %}" class="btn btn-quantity btn-decrease">
+                                        <i class="bi bi-dash-lg"></i>
+                                    </a>
+                                    <span class="quantity">{{ item.quantity }}</span>
+                                    <a href="{% url 'increase_quantity' item.id %}" class="btn btn-quantity btn-increase">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </a>
+                                </div>
+                                <div class="quantity-label">Quantity</div>
+                            </div>
+                            
+                            <!-- Actions -->
+                            <div class="action-section">
+                                <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-remove" title="Remove item">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Order Summary -->
+        <div class="col-lg-4">
+            <div class="eco-card sticky-top" style="top: 100px;">
+                <div class="eco-card-header">
+                    <h3 class="mb-0">Order Summary</h3>
+                </div>
+                <div class="eco-card-body">
+                    <div class="summary-item d-flex justify-content-between mb-3">
+                        <span>Subtotal ({{ cart_items|length }} items)</span>
+                        <span>₹{{ total_price }}</span>
+                    </div>
+                    
+                    <div class="summary-item d-flex justify-content-between mb-3">
+                        <span>Shipping</span>
+                        <span class="text-success">FREE</span>
+                    </div>
+                    
+                    {% if eco_discount %}
+                    <div class="summary-item d-flex justify-content-between mb-3">
+                        <span>Eco Discount</span>
+                        <span class="text-success">-₹{{ eco_discount }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    <hr>
+                    
+                    <div class="summary-total d-flex justify-content-between mb-4">
+                        <strong class="fs-5">Total Amount</strong>
+                        <strong class="fs-5 text-eco">₹{{ total_price }}</strong>
+                    </div>
+                    
+                    {% if carbon_saved %}
+                    <div class="carbon-savings mb-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-tree-fill text-eco me-2 fs-5"></i>
+                            <span>Your order saves <strong>{{ carbon_saved }}kg</strong> of CO₂ emissions</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <a href="{% url 'checkout' %}" class="btn btn-eco w-100 py-3 mb-3 fw-bold">
+                        <i class="bi bi-lock-fill me-2"></i> Proceed to Checkout
+                    </a>
+                    
+                    <div class="text-center small text-muted mb-3">
+                        <i class="bi bi-shield-check me-1"></i> Secure & Carbon-Neutral Payment
+                    </div>
+                    
+                    <div class="eco-benefits">
+                        <h6 class="mb-3 d-flex align-items-center">
+                            <i class="bi bi-leaf text-eco me-2"></i> Eco Benefits
+                        </h6>
+                        <div class="benefit-item">
+                            <i class="bi bi-truck"></i>
+                            <small>Carbon-neutral shipping</small>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="bi bi-recycle"></i>
+                            <small>Recyclable packaging</small>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="bi bi-tree"></i>
+                            <small>We plant a tree for every order</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Empty Cart State -->
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="eco-empty-state text-center py-5">
+                <div class="empty-icon mb-4">
+                    <i class="bi bi-cart-x"></i>
+                </div>
+                <h3 class="h4 mb-3 text-eco">Your cart is empty</h3>
+                <p class="text-muted mb-4">Start your sustainable shopping journey with EcoTech</p>
+                <a href="{% url 'product_list' %}" class="btn btn-eco btn-lg">
+                    <i class="bi bi-bag me-2"></i> Explore Eco Products
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Smooth animations for quantity changes
+        const quantityButtons = document.querySelectorAll('.btn-quantity');
+        
+        quantityButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const item = this.closest('.cart-item');
+                item.style.opacity = '0.7';
+                item.style.transition = 'opacity 0.3s ease';
+                
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 300);
+            });
+        });
+        
+        // Confirmation for remove actions
+        const removeButtons = document.querySelectorAll('.btn-remove');
+        
+        removeButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!confirm('Are you sure you want to remove this eco-friendly item from your cart?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+        
+        // Add subtle hover effects to cards
+        const ecoCards = document.querySelectorAll('.eco-card');
+        ecoCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+{% endblock %}

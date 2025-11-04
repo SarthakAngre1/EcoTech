@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Secure Payment - EcoTech{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="margin-top: 80px;">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-4 text-center">
+                    <!-- Payment Header -->
+                    <div class="mb-4">
+                        <div class="spinner-border text-success mb-3" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h2 class="mb-3">Secure Payment Gateway</h2>
+                        <p class="text-muted">You will be redirected to Razorpay's secure payment page shortly</p>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div class="card border-0 bg-light mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Order Summary</h5>
+                            <div class="d-flex justify-content-between">
+                                <span>Order Amount:</span>
+                                <strong>₹{{ order.total_amount }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <span>Order ID:</span>
+                                <strong>#{{ order.id }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <span>Payment Method:</span>
+                                <strong>Razorpay</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Badges -->
+                    <div class="d-flex justify-content-center gap-4 mb-4">
+                        <div class="text-center">
+                            <i class="bi bi-shield-check text-success fs-4"></i>
+                            <p class="small mb-0">Secure</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="bi bi-credit-card text-primary fs-4"></i>
+                            <p class="small mb-0">Multiple Options</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="bi bi-lock text-warning fs-4"></i>
+                            <p class="small mb-0">Encrypted</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Help Text -->
+                    <div class="alert alert-info mb-4" role="alert">
+                        <i class="bi bi-info-circle me-2"></i>
+                        If the payment window doesn't open automatically, check your pop-up blocker settings or 
+                        <a href="#" id="manual-trigger" class="alert-link">click here</a>.
+                    </div>
+                    
+                    <!-- Loading Progress -->
+                    <div class="progress mb-4" style="height: 6px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    
+                    <!-- Cancel Button -->
+                    <div class="mt-3">
+                        <a href="{% url 'view_cart' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Cancel Payment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var options = {
+        "key": "{{ razorpay_key }}",
+        "amount": {{ razorpay_amount }},  // Amount in paise, as integer
+        "currency": "INR",
+        "name": "Eco-Tech",
+        "description": "Order #{{ order.id }}",
+        "order_id": "{{ razorpay_order_id }}",
+        "handler": function(response) {
+            console.log("Razorpay response:", response);
+
+            // Create a form to POST to Django
+            var form = document.createElement('form');
+            form.method = 'POST';
+            form.action = "{% url 'payment_success' %}";
+
+            // CSRF token
+            var csrfInput = document.createElement('input');
+            csrfInput.type = 'hidden';
+            csrfInput.name = 'csrfmiddlewaretoken';
+            csrfInput.value = "{{ csrf_token }}";
+            form.appendChild(csrfInput);
+
+            // Add Razorpay response fields
+            var fields = ['razorpay_payment_id', 'razorpay_order_id', 'razorpay_signature'];
+            fields.forEach(function(field) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = field;
+                input.value = response[field];
+                form.appendChild(input);
+            });
+
+            // Add Django order ID
+            var orderInput = document.createElement('input');
+            orderInput.type = 'hidden';
+            orderInput.name = 'order_id';
+            orderInput.value = "{{ order.id }}";
+            form.appendChild(orderInput);
+
+            document.body.appendChild(form);
+            form.submit();
+        },
+        "prefill": {
+            "name": "{{ user.get_full_name }}",
+            "email": "{{ user.email }}",
+            // Safely access userprofile phone
+            "contact": "{% if user.userprofile %}{{ user.userprofile.phone|default:'' }}{% else %}{{ '' }}{% endif %}"
+        },
+        "theme": {
+            "color": "#2E8B57"
+        },
+        // Add modal close handler
+        "modal": {
+            "ondismiss": function() {
+                // Redirect to products page when modal is closed/cancelled
+                window.location.href = "/product/";
+            }
+        }
+    };
+
+    var rzp1 = new Razorpay(options);
+    
+    // Add manual trigger for payment
+    document.getElementById('manual-trigger').addEventListener('click', function(e) {
+        e.preventDefault();
+        rzp1.open();
+    });
+
+    // Open Razorpay payment popup
+    rzp1.open();
+});
+</script>
+
+<style>
+.progress-bar {
+    transition: width 0.5s ease-in-out;
+}
+.card {
+    transition: transform 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+</style>
+{% endblock %}

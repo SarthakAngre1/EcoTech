@@ -1,0 +1,679 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Wishlist - EcoTech{% endblock %}
+
+{% block content %}
+<div class="container my-5 pt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Page Header with Continue Shopping Button -->
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div class="text-start">
+                    <h1 class="h2 fw-bold text-eco-dark mb-2">My Wishlist</h1>
+                    <p class="text-muted">Your curated collection of sustainable products</p>
+                    <div class="wishlist-header-decoration">
+                        <div class="leaf-decoration">
+                            <i class="bi bi-leaf"></i>
+                            <i class="bi bi-leaf"></i>
+                            <i class="bi bi-leaf"></i>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="{% url 'product_list' %}" class="btn btn-eco-outline">
+                        <i class="bi bi-arrow-left me-2"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+            
+            {% if wishlist_items %}
+            <div class="row">
+                <div class="col-12">
+                    <!-- Product List -->
+                    <div class="eco-wishlist-items">
+                        {% for item in wishlist_items %}
+                        <div class="eco-wishlist-item card mb-4" id="wishlist-item-{{ item.product.id }}">
+                            <div class="row g-0">
+                                <!-- Product Image -->
+                                <div class="col-md-3 p-3 d-flex align-items-center justify-content-center bg-eco-light">
+                                    <a href="{% url 'product_detail' item.product.id %}" class="eco-product-image-container w-100">
+                                        {% if item.product.images.all %}
+                                            {% with item.product.images.all|first as primary_image %}
+                                            <img src="{{ primary_image.image.url }}" class="eco-product-image w-100" 
+                                                 alt="{{ item.product.name }}" style="object-fit: contain;">
+                                            {% endwith %}
+                                        {% else %}
+                                        <div class="eco-no-image d-flex flex-column align-items-center justify-content-center w-100 h-100">
+                                            <i class="bi bi-image text-muted fs-1"></i>
+                                            <span class="text-muted small mt-2">No image available</span>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        {% if item.product.is_eco_friendly %}
+                                        <span class="eco-tag">
+                                            <i class="bi bi-leaf me-1"></i> Eco-Friendly
+                                        </span>
+                                        {% endif %}
+                                    </a>
+                                </div>
+                                
+                                <!-- Product Details -->
+                                <div class="col-md-6">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <h5 class="card-title fw-bold">{{ item.product.name }}</h5>
+                                            <span class="added-date">Added {{ item.added_date|timesince }} ago</span>
+                                        </div>
+                                        <p class="text-eco-primary fw-bold mb-2">₹{{ item.product.price }}</p>
+                                        <p class="card-text text-muted small">{{ item.product.description|truncatechars:120 }}</p>
+                                        
+                                        {% if item.product.sustainability_features %}
+                                        <div class="eco-sustainability-metric mt-2">
+                                            <i class="bi bi-leaf"></i>
+                                            <span>{{ item.product.sustainability_features|truncatechars:40 }}</span>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        <div class="d-flex gap-2 mt-3">
+                                            <a href="{% url 'product_detail' item.product.id %}" class="btn btn-outline-eco btn-sm">
+                                                <i class="bi bi-eye me-1"></i> View Details
+                                            </a>
+                                            <form action="{% url 'add_to_cart_from_wishlist' item.product.id %}" method="post" class="add-to-cart-form" data-product-id="{{ item.product.id }}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-eco-primary btn-sm">
+                                                    <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Remove Button -->
+                                <div class="col-md-3 d-flex align-items-center justify-content-end pe-4">
+                                    <button type="button" class="btn btn-remove-from-wishlist" data-bs-toggle="modal" data-bs-target="#removeModal{{ item.product.id }}">
+                                        <i class="bi bi-trash me-1"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Remove Confirmation Modal -->
+                        <div class="modal fade" id="removeModal{{ item.product.id }}" tabindex="-1" aria-labelledby="removeModalLabel{{ item.product.id }}" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="removeModalLabel{{ item.product.id }}">Remove from Wishlist</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center">
+                                        <i class="bi bi-heartbreak text-danger display-6 mb-3"></i>
+                                        <p>Are you sure you want to remove <strong>"{{ item.product.name }}"</strong> from your wishlist?</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="modal">Cancel</button>
+                                        <a href="{% url 'remove_from_wishlist' item.product.id %}" class="btn btn-modal-confirm">Yes, Remove</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- Empty State -->
+            <div class="eco-empty-state text-center py-5">
+              <div class="empty-state-icon mb-4">
+    <strong class="bi bi-heart" style="font-size: 2rem;">😔</strong>
+</div>
+                <h3 class="h4 mb-3 text-eco-dark">Your wishlist is empty 💔</h3>
+                <p class="text-muted mb-4 mx-auto" style="max-width: 500px;">Discover our sustainable products and add your favorites here for easy access later</p>
+                <a href="{% url 'product_list' %}" class="btn btn-eco-primary">
+                    <i class="bi bi-search me-2"></i> Browse Eco-Friendly Products
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    
+    :root {
+        --eco-primary: #2E8B57;
+        --eco-primary-dark: #1D5C3A;
+        --eco-primary-light: #43C380;
+        --eco-secondary: #3A6351;
+        --eco-accent: #F0F8F4;
+        --eco-text: #2D3A34;
+        --eco-light-bg: #F9FBF8;
+        --eco-border: #DDE5DF;
+        --eco-card-shadow: 0 4px 20px rgba(46, 139, 87, 0.08);
+        --eco-card-shadow-hover: 0 10px 30px rgba(46, 139, 87, 0.15);
+        --eco-gradient: linear-gradient(135deg, #2E8B57 0%, #3A6351 100%);
+    }
+    
+    .wishlist-header-decoration {
+        margin: 1.5rem 0;
+    }
+    
+    .leaf-decoration {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    
+    .leaf-decoration i {
+        color: var(--eco-primary-light);
+        font-size: 1.5rem;
+        animation: float 3s infinite ease-in-out;
+    }
+    
+    .leaf-decoration i:nth-child(2) {
+        animation-delay: 0.5s;
+    }
+    
+    .leaf-decoration i:nth-child(3) {
+        animation-delay: 1s;
+    }
+    
+    .eco-wishlist-item {
+        border: 1px solid var(--eco-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background: white;
+        position: relative;
+    }
+    
+    .eco-wishlist-item:hover {
+        box-shadow: var(--eco-card-shadow-hover);
+        transform: translateY(-5px);
+    }
+    
+    .eco-product-image-container {
+        position: relative;
+        overflow: hidden;
+        height: 220px;
+        background: var(--eco-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        padding: 15px;
+    }
+    
+    .eco-product-image {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+        transition: transform 0.5s ease;
+    }
+    
+    .eco-product-image-container:hover .eco-product-image {
+        transform: scale(1.05);
+    }
+    
+    .eco-no-image {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #a0b0a8;
+    }
+    
+    .bg-eco-light {
+        background-color: var(--eco-accent) !important;
+    }
+    
+    .btn-eco-primary {
+        background: var(--eco-gradient);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-eco-primary:hover {
+        background: linear-gradient(135deg, #1D5C3A 0%, #2D4A3D 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(46, 139, 87, 0.3);
+    }
+    
+    .btn-eco-primary.btn-sm {
+        padding: 6px 12px;
+        font-size: 0.875rem;
+    }
+    
+    .btn-eco-outline {
+        border: 2px solid var(--eco-primary);
+        color: var(--eco-primary);
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        background: transparent;
+    }
+    
+    .btn-eco-outline:hover {
+        background-color: var(--eco-primary);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(46, 139, 87, 0.2);
+    }
+    
+    .btn-outline-eco {
+        border: 1px solid var(--eco-primary);
+        color: var(--eco-primary);
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        background: transparent;
+        font-size: 0.875rem;
+    }
+    
+    .btn-outline-eco:hover {
+        background-color: var(--eco-primary);
+        color: white;
+    }
+    
+    .btn-remove-from-wishlist {
+        background-color: transparent;
+        border: 1px solid #dc3545;
+        color: #dc3545;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        font-size: 0.875rem;
+    }
+    
+    .btn-remove-from-wishlist:hover {
+        background-color: #dc3545;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .eco-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--eco-gradient);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 16px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        z-index: 10;
+    }
+    
+    .added-date {
+        font-size: 0.8rem;
+        color: #8a9a8b;
+    }
+    
+    .eco-empty-state {
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 16px;
+        box-shadow: var(--eco-card-shadow);
+        margin: 2rem 0;
+    }
+    
+    .empty-state-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--eco-accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    
+    .empty-state-icon i {
+        font-size: 2.5rem;
+        color: var(--eco-primary);
+    }
+    
+    .eco-sustainability-metric {
+        display: flex;
+        align-items: center;
+        margin: 8px 0;
+        font-size: 0.8rem;
+        color: var(--eco-secondary);
+        background: var(--eco-accent);
+        padding: 6px 10px;
+        border-radius: 6px;
+    }
+    
+    .eco-sustainability-metric i {
+        margin-right: 6px;
+        color: var(--eco-primary);
+        font-size: 1rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .card-title {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+        color: var(--eco-text);
+    }
+    
+    .text-eco-primary {
+        color: var(--eco-primary) !important;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+    
+    /* Modal customization */
+    .modal-content {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+    }
+    
+    .modal-header {
+        border-bottom: 1px solid var(--eco-border);
+        padding: 1.5rem;
+        background: var(--eco-accent);
+    }
+    
+    .modal-body {
+        padding: 2rem 1.5rem;
+    }
+    
+    .modal-footer {
+        border-top: 1px solid var(--eco-border);
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .btn-modal-cancel {
+        background-color: #f8f9fa;
+        color: #6c757d;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-modal-cancel:hover {
+        background-color: #e9ecef;
+        color: #495057;
+    }
+    
+    .btn-modal-confirm {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-modal-confirm:hover {
+        background: linear-gradient(135deg, #bb2d3b 0%, #a71e2a 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+    }
+    
+    @media (max-width: 768px) {
+        .d-flex.justify-content-between.align-items-center.mb-5 {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .d-flex.justify-content-between.align-items-center.mb-5 > div:last-child {
+            margin-top: 1.5rem;
+        }
+        
+        .eco-wishlist-item .row {
+            flex-direction: column;
+        }
+        
+        .eco-product-image-container {
+            height: 200px;
+        }
+        
+        .col-md-3.d-flex.align-items-center.justify-content-end {
+            justify-content: flex-start !important;
+            padding: 1rem;
+        }
+        
+        .added-date {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+    }
+    
+    /* Animations */
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    .eco-empty-state .empty-state-icon i {
+        animation: pulse 2s infinite ease-in-out;
+    }
+
+    /* Animation for removing items */
+    .fade-out {
+        animation: fadeOut 0.5s ease forwards;
+    }
+    
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 300px;
+        }
+        to {
+            opacity: 0;
+            transform: translateY(-20px);
+            max-height: 0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+    }
+
+    /* Spinner animation */
+    .spinner {
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+<script>
+    // Add subtle animations to wishlist items
+    document.addEventListener('DOMContentLoaded', function() {
+        const wishlistItems = document.querySelectorAll('.eco-wishlist-item');
+        
+        wishlistItems.forEach((item, index) => {
+            // Staggered appearance animation
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+            }, 100 * index);
+        });
+
+        // Handle add to cart from wishlist
+        const addToCartForms = document.querySelectorAll('.add-to-cart-form');
+        addToCartForms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const productId = this.dataset.productId;
+                const wishlistItem = document.getElementById(`wishlist-item-${productId}`);
+                const submitButton = this.querySelector('button[type="submit"]');
+                const originalText = submitButton.innerHTML;
+                
+                // Show loading state
+                submitButton.innerHTML = '<i class="bi bi-arrow-repeat me-1 spinner"></i> Adding...';
+                submitButton.disabled = true;
+                
+                // Get CSRF token
+                const csrfToken = this.querySelector('[name=csrfmiddlewaretoken]').value;
+                
+                // Send AJAX request
+                fetch(this.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRFToken': csrfToken,
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `csrfmiddlewaretoken=${encodeURIComponent(csrfToken)}`
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        // Show success message with beautiful EcoTech style
+                        showEcoToast('Product added to cart successfully!', 'success');
+                        
+                        // Animate removal of wishlist item
+                        wishlistItem.classList.add('fade-out');
+                        
+                        setTimeout(() => {
+                            wishlistItem.remove();
+                            
+                            // Check if wishlist is now empty
+                            const remainingItems = document.querySelectorAll('.eco-wishlist-item');
+                            if (remainingItems.length === 0) {
+                                // Reload to show empty state
+                                setTimeout(() => {
+                                    window.location.reload();
+                                }, 500);
+                            }
+                        }, 500);
+                    } else {
+                        showEcoToast('Error: ' + (data.message || 'Failed to add to cart'), 'error');
+                        submitButton.innerHTML = originalText;
+                        submitButton.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showEcoToast('An error occurred while adding to cart.', 'error');
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                });
+            });
+        });
+
+        // Enhanced EcoTech style toast notification
+        function showEcoToast(message, type = 'success') {
+            // Remove existing toasts
+            const existingToasts = document.querySelectorAll('.eco-toast');
+            existingToasts.forEach(toast => toast.remove());
+            
+            const toast = document.createElement('div');
+            toast.className = `eco-toast alert alert-dismissible fade show`;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 1060;
+                min-width: 300px;
+                border-radius: 12px;
+                border: none;
+                box-shadow: 0 8px 25px rgba(46, 139, 87, 0.15);
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            if (type === 'success') {
+                toast.style.background = 'linear-gradient(135deg, #2E8B57 0%, #3A6351 100%)';
+                toast.style.color = 'white';
+            } else {
+                toast.style.background = 'linear-gradient(135deg, #dc3545 0%, #c82333 100%)';
+                toast.style.color = 'white';
+            }
+            
+            const icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
+            
+            toast.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="bi ${icon} me-3 fs-5"></i>
+                    <div class="flex-grow-1">
+                        <strong class="me-2">${type === 'success' ? 'Success!' : 'Error!'}</strong>
+                        <span>${message}</span>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.animation = 'slideOutRight 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        // Add CSS animations for toast
+        if (!document.querySelector('#toast-animations')) {
+            const style = document.createElement('style');
+            style.id = 'toast-animations';
+            style.textContent = `
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                @keyframes slideOutRight {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    });
+</script>
+{% endblock %}

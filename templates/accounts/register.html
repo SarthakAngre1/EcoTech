@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - EcoTech{% endblock %}
+
+{% block content %}
+
+<style>
+    :root {
+    --ecotech-primary: #2E8B57;
+    --ecotech-primary-dark: #1F6B47;
+    --ecotech-primary-light: #4CAF7D;
+    --ecotech-secondary: #8BC34A;
+    --ecotech-accent: #FFC107;
+    --ecotech-background: #F8FDF9;
+    --ecotech-surface: #FFFFFF;
+    --ecotech-text: #000000; /* default text black */
+    --ecotech-text-light: #718096;
+    --ecotech-border: #E2E8F0;
+    --ecotech-error: #E53E3E;
+    --ecotech-success: #38A169;
+    --ecotech-gradient: linear-gradient(135deg, var(--ecotech-primary) 0%, var(--ecotech-secondary) 100%);
+    --ecotech-radius-md: 12px;
+    --ecotech-radius-xl: 24px;
+    --ecotech-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --ecotech-shadow-xl: 0 20px 25px rgba(46, 139, 87, 0.15);
+}
+
+/* Base Styles */
+.accounts-container {
+    min-height: 100vh;
+    background: var(--ecotech-background);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    border-radius: var(--ecotech-radius-xl);
+    background: var(--ecotech-surface);
+    box-shadow: var(--ecotech-shadow-xl);
+    overflow: hidden;
+    transition: var(--ecotech-transition);
+}
+
+.card-header.bg-success {
+    background: var(--ecotech-gradient) !important;
+    border: none;
+    padding: 2.5rem 2rem !important;
+}
+
+.card-header h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem !important;
+}
+
+.card-body {
+    padding: 2.5rem 2rem !important;
+}
+
+/* Form Elements - Inputs always black text */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="username"],
+#id_email_or_username,
+#id_password,
+#id_username,
+#id_email,
+#id_password1,
+#id_password2,
+#id_new_password1,
+#id_new_password2,
+#id_otp,
+#id_code {
+    border: 2px solid var(--ecotech-border);
+    border-radius: var(--ecotech-radius-md);
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    background: var(--ecotech-surface);
+    color: #000000 !important; /* always black */
+    width: 100%;
+    margin-bottom: 1rem;
+    transition: var(--ecotech-transition);
+}
+
+input:focus {
+    border-color: var(--ecotech-primary);
+    box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+    outline: none;
+}
+
+input:hover {
+    border-color: var(--ecotech-primary-light);
+}
+
+/* Placeholder color */
+::placeholder {
+    color: var(--ecotech-text-light);
+    opacity: 0.7;
+}
+
+/* Buttons */
+.btn-success {
+    background: var(--ecotech-gradient);
+    border: none;
+    border-radius: var(--ecotech-radius-md);
+    padding: 1rem 2rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--ecotech-transition);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+}
+
+/* Links */
+.text-success {
+    color: var(--ecotech-primary);
+}
+
+.text-success:hover {
+    color: var(--ecotech-primary-dark);
+    text-decoration: underline;
+}
+
+/* Error and Success States */
+.form-control.is-invalid, input.is-invalid {
+    border-color: var(--ecotech-error);
+}
+
+.form-control.is-valid, input.is-valid {
+    border-color: var(--ecotech-success);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .card-body, .card-header.bg-success {
+        padding: 2rem 1.5rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-body, .card-header.bg-success {
+        padding: 1.5rem 1rem !important;
+    }
+    .btn-success {
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+    }
+    input {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+}
+</style>
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <h3 class="mb-0">Create Your Account</h3>
+                    <p class="mb-0">Join the Eco-Tech community</p>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Username *</label>
+                            <input type="text" name="username" class="form-control" 
+                                   placeholder="Choose a username" required
+                                   value="{{ request.POST.username|default_if_none:'' }}">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" name="email" class="form-control" 
+                                   placeholder="Enter your email" required
+                                   value="{{ request.POST.email|default_if_none:'' }}">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number (Optional)</label>
+                            <input type="text" name="phone_number" class="form-control" 
+                                   placeholder="Enter your phone number"
+                                   value="{{ request.POST.phone_number|default_if_none:'' }}">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Password *</label>
+                            <input type="password" name="password1" class="form-control" 
+                                   placeholder="Enter password" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password *</label>
+                            <input type="password" name="password2" class="form-control" 
+                                   placeholder="Confirm password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+                            Register & Verify Email
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Already have an account? 
+                            <a href="{% url 'login' %}" class="text-success text-decoration-none fw-semibold">Login here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
