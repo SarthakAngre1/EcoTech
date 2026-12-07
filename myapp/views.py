@@ -151,7 +151,173 @@ def view_cart(request):
         'cart_items': cart_items,
         'total_price': total_price
     })
+from django.contrib.auth.decorators import user_passes_test
+from django.shortcuts import render
+from django.db.models import Count, Sum
+from accounts.models import CustomUser
+from .models import Order, Product
 
+# Helper function to check if user is admin
+def is_admin(user):
+    return user.is_authenticated and user.is_staff
+@user_passes_test(is_admin, login_url='home')
+def admin_portal(request):
+    """
+    Admin portal view - only accessible to staff/superusers
+    Displays all registered users and their statistics
+    """
+    from django.db.models import Sum
+    
+    # Get all custom users with their order counts and total spent
+    users = CustomUser.objects.annotate(
+        order_count=Count('order', distinct=True),
+        total_spent=Sum('order__total_amount')
+    ).order_by('-date_joined')
+    
+    # Additional statistics for admin dashboard
+    total_users = users.count()
+    total_orders = Order.objects.count()
+    total_products = Product.objects.count()
+    
+    # Calculate total revenue from ALL orders (not just recent ones)
+    total_revenue = Order.objects.filter(status='paid').aggregate(total=Sum('total_amount'))['total'] or 0
+    
+    # Calculate monthly revenue (last 30 days)
+    from django.utils import timezone
+    from datetime import timedelta
+    
+    thirty_days_ago = timezone.now() - timedelta(days=30)
+    monthly_revenue = Order.objects.filter(
+        status='paid', 
+        created_at__gte=thirty_days_ago
+    ).aggregate(total=Sum('total_amount'))['total'] or 0
+    
+    recent_orders = Order.objects.select_related('user').order_by('-created_at')[:10]
+    
+    # Get user roles/types
+    admin_count = CustomUser.objects.filter(is_staff=True).count()
+    active_users = CustomUser.objects.filter(is_active=True).count()
+    
+    # Calculate average order value
+    avg_order_value = Order.objects.filter(status='paid').aggregate(avg=Sum('total_amount')/Count('id'))['avg'] or 0
+    
+    context = {
+        'users': users,
+        'total_users': total_users,
+        'total_orders': total_orders,
+        'total_products': total_products,
+        'recent_orders': recent_orders,
+        'admin_count': admin_count,
+        'active_users': active_users,
+        'total_revenue': total_revenue,  # ADD THIS
+        'monthly_revenue': monthly_revenue,  # ADD THIS
+        'avg_order_value': avg_order_value,  # ADD THIS
+    }
+    
+    return render(request, 'myapp/admin_portal.html', context)
+
+@user_passes_test(is_admin, login_url='home')
+def user_orders(request, user_id):
+    """
+    View to show orders for a specific user - Only accessible by admin
+    """
+    # Get the specific user
+    user = get_object_or_404(CustomUser, id=user_id)
+    
+    # Get all orders for this user
+    orders = Order.objects.filter(user=user).order_by('-created_at')
+    
+    # Calculate total spent by this user
+    total_spent = orders.aggregate(total=Sum('total_amount'))['total'] or 0
+    
+    context = {
+        'target_user': user,
+        'orders': orders,
+        'total_spent': total_spent,
+        'order_count': orders.count(),
+    }
+    
+    return render(request, 'myapp/user_orders.html', context)
+
+@user_passes_test(is_admin, login_url='home')
+def get_user_details(request, user_id):
+    """
+    Get user details via AJAX for the modal popup
+    """
+    from django.http import JsonResponse
+    from django.utils import timezone
+    import json
+    
+    try:
+        user = get_object_or_404(CustomUser, id=user_id)
+        
+        data = {
+            'username': user.username,
+            'full_name': user.get_full_name(),
+            'email': user.email,
+            'phone': getattr(user, 'phone', 'Not provided'),
+            'date_joined': user.date_joined.strftime('%d %b %Y'),
+            'last_login': user.last_login.strftime('%d %b %Y %H:%M') if user.last_login else 'Never',
+            'is_active': user.is_active,
+            'is_staff': user.is_staff,
+            'is_superuser': user.is_superuser,
+        }
+        return JsonResponse(data)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)
+
+@user_passes_test(is_admin, login_url='home')
+def toggle_user_status(request, user_id):
+    """
+    Toggle user active status via AJAX
+    """
+    from django.http import JsonResponse
+    
+    if request.method == 'POST':
+        try:
+            user = get_object_or_404(CustomUser, id=user_id)
+            # Don't allow toggling admin users
+            if user.is_staff:
+                return JsonResponse({'error': 'Cannot toggle admin users'}, status=400)
+            
+            user.is_active = not user.is_active
+            user.save()
+            
+            return JsonResponse({
+                'success': True,
+                'new_status': user.is_active,
+                'message': f'User {user.username} is now {"active" if user.is_active else "inactive"}'
+            })
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=400)
+    
+    return JsonResponse({'error': 'Invalid request method'}, status=400)
+
+@user_passes_test(is_admin, login_url='home')
+def delete_user(request, user_id):
+    """
+    Delete a user from the system via AJAX
+    """
+    from django.http import JsonResponse
+    
+    if request.method == 'POST':
+        try:
+            user = get_object_or_404(CustomUser, id=user_id)
+            # Don't allow deleting admin users
+            if user.is_staff:
+                return JsonResponse({'error': 'Cannot delete admin users'}, status=400)
+            
+            username = user.username
+            user.delete()
+            
+            return JsonResponse({
+                'success': True,
+                'message': f'User {username} has been deleted successfully'
+            })
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=400)
+    
+    return JsonResponse({'error': 'Invalid request method'}, status=400)
 
 def increase_quantity(request, item_id):
     item = get_object_or_404(CartItem, id=item_id)
@@ -894,3 +1060,4 @@ def cancel_payment(request):
     except Exception as e:
         print(f"Error during cancellation: {str(e)}")  # Debug log
         return JsonResponse({'success': False, 'error': str(e)})
+

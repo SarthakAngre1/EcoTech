@@ -149,11 +149,11 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'sarthakangre83@gmail.com'         # ✅ Replace with your Gmail
-EMAIL_HOST_PASSWORD ='mbku kqtm pxbj jymu'            #mbku kqtm pxbj jymu
+EMAIL_HOST_USER = 'sarthak.angre@somaiya.edu'         # ✅ Replace with your Gmail
+EMAIL_HOST_PASSWORD ='unymipqrpazifvvd'            #mbku kqtm pxbj jymu
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 RAZORPAY_KEY_ID = "rzp_test_ZJd272bB3XUEmS"
 RAZORPAY_KEY_SECRET = "7kLcxRReNTnFb0lggKAXqqP5"
 
-CONTACT_EMAIL = 'sarthakangre83@gmail.com' 
+CONTACT_EMAIL = 'sarthak.angre@somaiya.edu' 
 GEMINI_API_KEY = "AIzaSyAoZat9ghOkj30R5jdd6CdGuyIWPyN1y7Y"
